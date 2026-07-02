@@ -186,6 +186,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             case "edit" -> openCardEditor(sender);
             case "chat" -> showCardInChat(sender);
             case "sprites" -> showAllSprites(sender, args);
+            case "skip_reveal" -> skipReveal(sender);
             default -> {
                 sender.sendMessage("Subcomando desconocido");
                 yield true;
@@ -236,6 +237,9 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
 
         // Detener actualización periódica de scoreboards
         BingoScoreboard.stopPeriodicUpdate();
+
+        // Ocultar items de la carta hasta el próximo start
+        BingoScoreboard.setRevealIndex(0);
 
         // Broadcast
         for (Player p : Bukkit.getOnlinePlayers()) {
@@ -598,14 +602,14 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        List<Material> card = BingoCard.getActiveCard();
+        List<BingoItem> card = BingoCard.getActiveCard();
         if (card.isEmpty()) {
             sender.sendMessage(ChatColor.RED + "No hay tarjeta activa");
             return true;
         }
 
         Team team = TeamManager.getplayerTeam(player);
-        Set<Material> teamItems = team != null ? BingoData.getTeamItems(team) : new java.util.HashSet<>();
+        Set<BingoItem> teamItems = team != null ? BingoData.getTeamItems(team) : new java.util.HashSet<>();
 
         player.sendMessage(net.kyori.adventure.text.Component.text("══════ Carta de Bingo ══════")
                 .color(net.kyori.adventure.text.format.NamedTextColor.GOLD));
@@ -614,9 +618,9 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
         for (int row = 0; row < 5; row++) {
             net.kyori.adventure.text.TextComponent.Builder line = net.kyori.adventure.text.Component.text();
             for (int col = 0; col < 5; col++) {
-                Material material = card.get(row * 5 + col);
-                boolean done = teamItems.contains(material);
-                line.append(BingoItemText.charWithHover(material, done));
+                BingoItem item = card.get(row * 5 + col);
+                boolean done = teamItems.contains(item);
+                line.append(BingoItemText.charWithHover(item, done));
                 if (col < 4) line.append(net.kyori.adventure.text.Component.text(" "));
             }
             player.sendMessage(line.build());
@@ -625,6 +629,20 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
 
         player.sendMessage(net.kyori.adventure.text.Component.text("════════════════════════════")
                 .color(net.kyori.adventure.text.format.NamedTextColor.GOLD));
+        return true;
+    }
+
+    private boolean skipReveal(CommandSender sender) {
+        if (!sender.isOp()) {
+            sender.sendMessage(ChatColor.RED + "No tienes permiso para usar este comando");
+            return true;
+        }
+        if (!BingoCardReveal.isRunning()) {
+            sender.sendMessage(ChatColor.YELLOW + "No hay ningún reveal en curso");
+            return true;
+        }
+        BingoCardReveal.skip();
+        sender.sendMessage(ChatColor.GREEN + "✔ Reveal omitido");
         return true;
     }
 
@@ -638,7 +656,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        List<Material> all = new ArrayList<>();
+        List<BingoItem> all = new ArrayList<>();
         all.addAll(BingoItemsConfig.getEnabledItems());
         all.addAll(BingoItemsConfig.getDisabledItems());
 
@@ -673,11 +691,11 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             net.kyori.adventure.text.TextComponent.Builder line = net.kyori.adventure.text.Component.text();
             int end = Math.min(i + perRow, to);
             for (int j = i; j < end; j++) {
-                Material m = all.get(j);
+                BingoItem item = all.get(j);
                 net.kyori.adventure.text.Component sprite = net.kyori.adventure.text.Component
-                        .text(String.valueOf(BingoItemsConfig.getItemChar(m)))
+                        .text(String.valueOf(item.getChar()))
                         .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(
-                                net.kyori.adventure.text.Component.text(m.name().toLowerCase())));
+                                net.kyori.adventure.text.Component.text(item.toKey().toLowerCase())));
                 line.append(sprite);
                 if (j < end - 1) line.append(net.kyori.adventure.text.Component.text(" "));
             }
@@ -724,7 +742,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
         sender.sendMessage(ChatColor.GREEN + "✔ Tarjeta aleatoria generada");
         sender.sendMessage(ChatColor.GRAY + "Items: " + ChatColor.WHITE +
                 BingoCard.getActiveCard().stream()
-                        .map(m -> m.name().toLowerCase())
+                        .map(item -> item.toKey().toLowerCase())
                         .reduce((a, b) -> a + ", " + b)
                         .orElse(""));
         return true;
@@ -773,9 +791,9 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
         }
 
         try {
-            Material item = Material.valueOf(args[3].toUpperCase());
+            BingoItem item = BingoItem.fromKey(args[3].toUpperCase());
 
-            if(!BingoCard.isItemOnBingo(item)){
+            if (!BingoCard.isItemOnBingo(item)) {
                 sender.sendMessage("El item no está dentro de la carta actual");
                 return true;
             }
@@ -783,16 +801,15 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             BingoProcess.processItemTeam(team, item);
             sender.sendMessage("Se ha dado el item");
 
-        } catch (IllegalArgumentException e) {
-            sender.sendMessage(ChatColor.RED + "Material no válido: " + args[3]);
-            Bukkit.getLogger().severe("[BingoCommands] Error en giveItemTeam - Material inválido: " + args[3]);
+        } catch (Exception e) {
+            sender.sendMessage(ChatColor.RED + "Item no válido: " + args[3] + " (usa formato MATERIAL o POTION:TIPO)");
         }
 
         return true;
     }
 
-    private boolean removeItemTeam(CommandSender sender, String[] args){
-        if(args.length < 4){
+    private boolean removeItemTeam(CommandSender sender, String[] args) {
+        if (args.length < 4) {
             sender.sendMessage("Usa: /bingo card remove_item <team_name> <item_name>");
             return true;
         }
@@ -800,15 +817,15 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
         String teamName = args[2];
         Team team = TeamManager.getTeamByName(teamName);
 
-        if(team == null){
+        if (team == null) {
             sender.sendMessage("No se ha encontrado el team");
             return true;
         }
 
         try {
-            Material item = Material.valueOf(args[3].toUpperCase());
+            BingoItem item = BingoItem.fromKey(args[3].toUpperCase());
 
-            if(!BingoCard.isItemOnBingo(item)){
+            if (!BingoCard.isItemOnBingo(item)) {
                 sender.sendMessage("El item no está dentro de la carta actual");
                 return true;
             }
@@ -816,9 +833,8 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             BingoProcess.removeItemTeam(team, item);
             sender.sendMessage("Se ha quitado el item");
 
-        } catch (IllegalArgumentException e) {
-            sender.sendMessage(ChatColor.RED + "Material no válido: " + args[3]);
-            Bukkit.getLogger().severe("[BingoCommands] Error en removeItemTeam - Material inválido: " + args[3]);
+        } catch (Exception e) {
+            sender.sendMessage(ChatColor.RED + "Item no válido: " + args[3] + " (usa formato MATERIAL o POTION:TIPO)");
         }
 
         return true;
@@ -926,42 +942,43 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
     }
 
     private void finishStartSequence() {
-        // PASO 6: Quitar todos los efectos de los jugadores
-        for(Team team : TeamManager.getAllTeams()) {
-            for(UUID uuid : team.getPlayers()) {
+        // Recoger jugadores para el reveal (efectos se quitan al terminar)
+        List<Player> allPlayers = new ArrayList<>();
+        for (Team team : TeamManager.getAllTeams()) {
+            for (UUID uuid : team.getPlayers()) {
                 Player player = Bukkit.getPlayer(uuid);
-                if(player != null && player.isOnline()) {
-                    // Quitar todos los efectos de poción
-                    for(org.bukkit.potion.PotionEffect effect : player.getActivePotionEffects()) {
-                        player.removePotionEffect(effect.getType());
-                    }
-
-                    // PASO 5: Sonido de inicio
-                    player.playSound(
-                            player.getLocation(),
-                            org.bukkit.Sound.ENTITY_PLAYER_LEVELUP,
-                            1.0f,
-                            1.0f
-                    );
-
-                    // Mostrar carta automáticamente
-                    BingoScoreboard.showBingoCard(player);
+                if (player != null && player.isOnline()) {
+                    allPlayers.add(player);
                 }
             }
         }
 
-        // PASO 7: Iniciar el timer
-        BingoTimer.startTimer();
-
-        // Iniciar actualización periódica de scoreboards
-        BingoScoreboard.startPeriodicUpdate();
+        // Reveal animado → al terminar: quitar efectos y arrancar timer
+        // (el scoreboard ya lo muestra el reveal desde el principio)
+        List<BingoItem> card = BingoCard.getActiveCard();
+        BingoCardReveal.start(allPlayers, card, BingoCardReveal.Speed.NORMAL, () -> {
+            for (Team team : TeamManager.getAllTeams()) {
+                for (UUID uuid : team.getPlayers()) {
+                    Player player = Bukkit.getPlayer(uuid);
+                    if (player != null && player.isOnline()) {
+                        for (org.bukkit.potion.PotionEffect effect : player.getActivePotionEffects()) {
+                            player.removePotionEffect(effect.getType());
+                        }
+                    }
+                }
+            }
+            BingoScoreboard.resetRevealIndex();
+            BingoScoreboard.updateAllTeamScoreboards();
+            BingoTimer.startTimer();
+            BingoScoreboard.startPeriodicUpdate();
+        });
     }
 
     /* ---- SUBFUNCIONES END ---- */
 
     public static void endGame(){
-        // Detener actualización periódica de scoreboards
         BingoScoreboard.stopPeriodicUpdate();
+        BingoScoreboard.setRevealIndex(0);
 
         applyStartEffects();
 
@@ -1068,7 +1085,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
                     break;
 
                 case "card":
-                    List<String> cardCommands = Arrays.asList("show", "show_everyone", "restart", "give_item", "remove_item", "random", "reset", "edit", "chat", "sprites");
+                    List<String> cardCommands = Arrays.asList("show", "show_everyone", "restart", "give_item", "remove_item", "random", "reset", "edit", "chat", "sprites", "skip_reveal");
                     if (!isOp) {
                         cardCommands = Arrays.asList("show", "chat");
                     }
@@ -1224,7 +1241,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
 
     private List<String> getBingoItemsFiltered(String input) {
         List<String> itemNames = BingoCard.getActiveCard().stream()
-                .map(material -> material.name().toLowerCase())
+                .map(item -> item.toKey().toLowerCase())
                 .collect(ArrayList::new, ArrayList::add, ArrayList::addAll);
 
         return filterCompletions(itemNames, input);
@@ -1236,9 +1253,9 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             return new ArrayList<>();
         }
 
-        Set<Material> teamItems = BingoData.getTeamItems(team);
+        Set<BingoItem> teamItems = BingoData.getTeamItems(team);
         List<String> itemNames = teamItems.stream()
-                .map(material -> material.name().toLowerCase())
+                .map(item -> item.toKey().toLowerCase())
                 .collect(ArrayList::new, ArrayList::add, ArrayList::addAll);
 
         return filterCompletions(itemNames, input);

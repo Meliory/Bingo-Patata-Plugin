@@ -198,13 +198,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/angler_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE005"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/anvil.png",
       "ascent": 16,
       "height": 16,
@@ -219,13 +212,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/archer_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE007"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/armadillo_scute.png",
       "ascent": 16,
       "height": 16,
@@ -237,13 +223,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE00A"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/arms_up_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE00B"]
     },
     {
       "type": "bitmap",
@@ -758,13 +737,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/blade_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE01D"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/blast_furnace.png",
       "ascent": 16,
       "height": 16,
@@ -954,13 +926,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/bordure_indented_banner_pattern.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE02A"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/bow.png",
       "ascent": 16,
       "height": 16,
@@ -1007,13 +972,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE02E"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/brewer_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE030"]
     },
     {
       "type": "bitmap",
@@ -1220,24 +1178,10 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/budding_amethyst.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE282"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/bundle.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE038"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/burn_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE039"]
     },
     {
       "type": "bitmap",
@@ -1644,13 +1588,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE04C"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/closed_eyeblossom.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE2B7"]
     },
     {
       "type": "bitmap",
@@ -2102,13 +2039,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/creeper_banner_pattern.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE06E"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/creeper_head.png",
       "ascent": 16,
       "height": 16,
@@ -2414,13 +2344,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE30B"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/danger_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE074"]
     },
     {
       "type": "bitmap",
@@ -2963,13 +2886,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/dirt_path.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE351"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/disc_fragment_5.png",
       "ascent": 16,
       "height": 16,
@@ -3187,13 +3103,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/explorer_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE09B"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/exposed_chiseled_copper.png",
       "ascent": 16,
       "height": 16,
@@ -3306,13 +3215,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/farmland.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE376"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/feather.png",
       "ascent": 16,
       "height": 16,
@@ -3331,13 +3233,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE377"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/field_masoned_banner_pattern.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE09F"]
     },
     {
       "type": "bitmap",
@@ -3439,13 +3334,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/flower_banner_pattern.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE0AA"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/flower_pot.png",
       "ascent": 16,
       "height": 16,
@@ -3457,34 +3345,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE0A7"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/flow_banner_pattern.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE0A8"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/flow_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE0A9"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/friend_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE0AC"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/frogspawn.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE382"]
     },
     {
       "type": "bitmap",
@@ -3541,13 +3401,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE0B2"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/globe_banner_pattern.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE0B3"]
     },
     {
       "type": "bitmap",
@@ -3999,20 +3852,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/guster_banner_pattern.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE0D3"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/guster_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE0D4"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/hanging_roots.png",
       "ascent": 16,
       "height": 16,
@@ -4027,24 +3866,10 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/heartbreak_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE0D8"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/heart_of_the_sea.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE0D6"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/heart_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE0D7"]
     },
     {
       "type": "bitmap",
@@ -4132,66 +3957,10 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/howl_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE0DF"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/ice.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE3BB"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/infested_chiseled_stone_bricks.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3BC"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/infested_cobblestone.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3BD"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/infested_cracked_stone_bricks.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3BE"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/infested_deepslate.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3BF"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/infested_mossy_stone_bricks.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3C0"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/infested_stone.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3C1"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/infested_stone_bricks.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3C2"]
     },
     {
       "type": "bitmap",
@@ -4535,13 +4304,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE3E4"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/large_fern.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3E5"]
     },
     {
       "type": "bitmap",
@@ -4972,13 +4734,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/lingering_potion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE107"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/lodestone.png",
       "ascent": 16,
       "height": 16,
@@ -5301,20 +5056,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/miner_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE116"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/mojang_banner_pattern.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE117"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/mossy_cobblestone.png",
       "ascent": 16,
       "height": 16,
@@ -5382,13 +5123,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE443"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/mourner_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE119"]
     },
     {
       "type": "bitmap",
@@ -5994,13 +5728,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/open_eyeblossom.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE478"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/orange_banner.png",
       "ascent": 16,
       "height": 16,
@@ -6414,24 +6141,10 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/petrified_oak_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE4B1"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/phantom_membrane.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE155"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/piglin_banner_pattern.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE158"]
     },
     {
       "type": "bitmap",
@@ -6579,20 +6292,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE15F"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/player_head.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE4C8"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/plenty_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE160"]
     },
     {
       "type": "bitmap",
@@ -6841,13 +6540,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/potion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE166"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/powder_snow_bucket.png",
       "ascent": 16,
       "height": 16,
@@ -6922,13 +6614,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE519"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/prize_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE16A"]
     },
     {
       "type": "bitmap",
@@ -7611,13 +7296,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/scrape_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE18A"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/sculk.png",
       "ascent": 16,
       "height": 16,
@@ -7688,24 +7366,10 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/sheaf_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE18D"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/shears.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE18E"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/shelter_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE190"]
     },
     {
       "type": "bitmap",
@@ -7762,20 +7426,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE575"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/skull_banner_pattern.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE198"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/skull_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE199"]
     },
     {
       "type": "bitmap",
@@ -7912,13 +7562,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/snort_pottery_sherd.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE19D"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/snout_armor_trim_smithing_template.png",
       "ascent": 16,
       "height": 16,
@@ -7982,13 +7625,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/spawner.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE592"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/spectral_arrow.png",
       "ascent": 16,
       "height": 16,
@@ -8007,13 +7643,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE1A4"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/splash_potion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE1A5"]
     },
     {
       "type": "bitmap",
@@ -8479,20 +8108,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/suspicious_gravel.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5CD"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/suspicious_sand.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5CE"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/suspicious_stew.png",
       "ascent": 16,
       "height": 16,
@@ -8514,20 +8129,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/tall_dry_grass.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5D0"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/tall_grass.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5D1"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/target.png",
       "ascent": 16,
       "height": 16,
@@ -8542,20 +8143,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/test_block.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5D5"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/test_instance_block.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5D6"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/tide_armor_trim_smithing_template.png",
       "ascent": 16,
       "height": 16,
@@ -8567,13 +8154,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE5D7"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/tipped_arrow.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE1BA"]
     },
     {
       "type": "bitmap",
@@ -9830,10 +9410,31 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/angler_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE005"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/archer_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE007"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/armadillo_spawn_egg.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE009"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/arms_up_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE00B"]
     },
     {
       "type": "bitmap",
@@ -9872,6 +9473,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/blade_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE01D"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/blaze_spawn_egg.png",
       "ascent": 16,
       "height": 16,
@@ -9886,10 +9494,38 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/bordure_indented_banner_pattern.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE02A"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/breeze_spawn_egg.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE02F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/brewer_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE030"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/budding_amethyst.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE282"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/burn_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE039"]
     },
     {
       "type": "bitmap",
@@ -9935,6 +9571,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/closed_eyeblossom.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE2B7"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/cod_spawn_egg.png",
       "ascent": 16,
       "height": 16,
@@ -9977,6 +9620,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/creeper_banner_pattern.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE06E"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/creeper_spawn_egg.png",
       "ascent": 16,
       "height": 16,
@@ -9984,10 +9634,24 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/danger_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE074"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/debug_stick.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE077"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/dirt_path.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE351"]
     },
     {
       "type": "bitmap",
@@ -10054,10 +9718,66 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/explorer_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE09B"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/farmland.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE376"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/field_masoned_banner_pattern.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE09F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/flower_banner_pattern.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE0AA"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/flow_banner_pattern.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE0A8"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/flow_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE0A9"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/fox_spawn_egg.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE0AB"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/friend_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE0AC"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/frogspawn.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE382"]
     },
     {
       "type": "bitmap",
@@ -10072,6 +9792,13 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE0AF"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/globe_banner_pattern.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE0B3"]
     },
     {
       "type": "bitmap",
@@ -10096,10 +9823,38 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/guster_banner_pattern.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE0D3"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/guster_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE0D4"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/happy_ghast_spawn_egg.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE0D5"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/heartbreak_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE0D8"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/heart_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE0D7"]
     },
     {
       "type": "bitmap",
@@ -10117,10 +9872,66 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/howl_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE0DF"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/husk_spawn_egg.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE0E0"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/infested_chiseled_stone_bricks.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3BC"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/infested_cobblestone.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3BD"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/infested_cracked_stone_bricks.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3BE"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/infested_deepslate.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3BF"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/infested_mossy_stone_bricks.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3C0"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/infested_stone.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3C1"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/infested_stone_bricks.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3C2"]
     },
     {
       "type": "bitmap",
@@ -10145,6 +9956,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/large_fern.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3E5"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/light.png",
       "ascent": 16,
       "height": 16,
@@ -10166,10 +9984,31 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/miner_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE116"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/mojang_banner_pattern.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE117"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/mooshroom_spawn_egg.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE118"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/mourner_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE119"]
     },
     {
       "type": "bitmap",
@@ -10194,6 +10033,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/open_eyeblossom.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE478"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/panda_spawn_egg.png",
       "ascent": 16,
       "height": 16,
@@ -10215,10 +10061,24 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/petrified_oak_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE4B1"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/phantom_spawn_egg.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE156"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/piglin_banner_pattern.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE158"]
     },
     {
       "type": "bitmap",
@@ -10250,10 +10110,31 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/player_head.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE4C8"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/plenty_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE160"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/polar_bear_spawn_egg.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE162"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/prize_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE16A"]
     },
     {
       "type": "bitmap",
@@ -10299,10 +10180,31 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/scrape_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE18A"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/sheaf_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE18D"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/sheep_spawn_egg.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE18F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/shelter_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE190"]
     },
     {
       "type": "bitmap",
@@ -10334,6 +10236,20 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/skull_banner_pattern.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE198"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/skull_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE199"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/slime_spawn_egg.png",
       "ascent": 16,
       "height": 16,
@@ -10348,10 +10264,24 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/snort_pottery_sherd.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE19D"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/snow_golem_spawn_egg.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE19F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/spawner.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE592"]
     },
     {
       "type": "bitmap",
@@ -10397,10 +10327,52 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/suspicious_gravel.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5CD"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/suspicious_sand.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5CE"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/tadpole_spawn_egg.png",
       "ascent": 16,
       "height": 16,
       "chars": ["\uE1B8"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tall_dry_grass.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5D0"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tall_grass.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5D1"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/test_block.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5D5"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/test_instance_block.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5D6"]
     },
     {
       "type": "bitmap",
@@ -10541,6 +10513,706 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE1EC"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_uncraftable.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA00"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_water.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA01"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_mundane.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA02"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_thick.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA03"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_awkward.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA04"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_night_vision.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA05"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_invisibility.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA06"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_leaping.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA07"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_fire_resistance.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA08"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_swiftness.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA09"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_slowness.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA0A"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_water_breathing.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA0B"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_healing.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA0C"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_harming.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA0D"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_poison.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA0E"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_regeneration.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA0F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_strength.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA10"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_weakness.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA11"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_luck.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA12"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_turtle_master.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA13"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_slow_falling.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA14"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_wind_charged.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA15"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_weaving.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA16"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_oozing.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA17"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/potion_infested.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEA18"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_uncraftable.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB00"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_water.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB01"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_mundane.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB02"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_thick.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB03"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_awkward.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB04"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_night_vision.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB05"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_invisibility.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB06"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_leaping.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB07"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_fire_resistance.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB08"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_swiftness.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB09"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_slowness.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB0A"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_water_breathing.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB0B"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_healing.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB0C"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_harming.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB0D"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_poison.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB0E"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_regeneration.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB0F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_strength.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB10"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_weakness.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB11"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_luck.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB12"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_turtle_master.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB13"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_slow_falling.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB14"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_wind_charged.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB15"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_weaving.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB16"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_oozing.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB17"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/splash_potion_infested.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEB18"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_uncraftable.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC00"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_water.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC01"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_mundane.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC02"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_thick.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC03"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_awkward.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC04"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_night_vision.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC05"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_invisibility.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC06"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_leaping.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC07"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_fire_resistance.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC08"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_swiftness.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC09"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_slowness.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC0A"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_water_breathing.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC0B"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_healing.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC0C"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_harming.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC0D"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_poison.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC0E"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_regeneration.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC0F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_strength.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC10"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_weakness.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC11"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_luck.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC12"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_turtle_master.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC13"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_slow_falling.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC14"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_wind_charged.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC15"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_weaving.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC16"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_oozing.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC17"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lingering_potion_infested.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uEC18"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_uncraftable.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED00"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_water.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED01"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_mundane.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED02"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_thick.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED03"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_awkward.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED04"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_night_vision.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED05"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_invisibility.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED06"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_leaping.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED07"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_fire_resistance.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED08"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_swiftness.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED09"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_slowness.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED0A"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_water_breathing.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED0B"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_healing.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED0C"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_harming.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED0D"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_poison.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED0E"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_regeneration.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED0F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_strength.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED10"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_weakness.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED11"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_luck.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED12"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_turtle_master.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED13"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_slow_falling.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED14"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_wind_charged.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED15"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_weaving.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED16"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_oozing.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED17"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/tipped_arrow_infested.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uED18"]
     },
     {
       "type": "space",

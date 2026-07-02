@@ -85,7 +85,7 @@ public class BingoLogger {
      * @param item Item conseguido
      * @param gameTime Tiempo de partida en formato HH:MM:SS
      */
-    public static void logItem(Team team, Player player, Material item, String gameTime) {
+    public static void logItem(Team team, Player player, String item, String gameTime) {
         try {
             if (logFile == null || !logFile.exists()) {
                 Bukkit.getLogger().severe("[BingoLogger] Error crítico: Archivo de logs no existe");
@@ -97,7 +97,7 @@ public class BingoLogger {
                     gameTime,
                     team.getName(),
                     player.getName(),
-                    item.name()
+                    item
             );
 
             // Escribir al archivo
@@ -108,7 +108,7 @@ public class BingoLogger {
 
         } catch (IOException e) {
             Bukkit.getLogger().severe("[BingoLogger] Error crítico al escribir log - Jugador: " +
-                    (player != null ? player.getName() : "null") + " Item: " + (item != null ? item.name() : "null"));
+                    (player != null ? player.getName() : "null") + " Item: " + item);
             e.printStackTrace();
         }
     }

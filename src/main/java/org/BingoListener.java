@@ -22,9 +22,10 @@ public class BingoListener implements Listener {
     public void onItemPickup(EntityPickupItemEvent event) {
         try {
             if (event.getEntity() instanceof Player player) {
-                Material item = event.getItem().getItemStack().getType();
-                if (BingoCard.isItemOnBingo(item)) {
-                    BingoProcess.processItemPlayer(player, item);
+                ItemStack stack = event.getItem().getItemStack();
+                BingoItem bingoItem = BingoItem.fromItemStack(stack);
+                if (BingoCard.isItemOnBingo(bingoItem)) {
+                    BingoProcess.processItemPlayer(player, bingoItem);
                 }
             }
         } catch (Exception e) {
@@ -37,9 +38,10 @@ public class BingoListener implements Listener {
     public void onItemCrafted(CraftItemEvent event) {
         try {
             if (event.getWhoClicked() instanceof Player player) {
-                Material item = event.getRecipe().getResult().getType();
-                if (BingoCard.isItemOnBingo(item)) {
-                    BingoProcess.processItemPlayer(player, item);
+                ItemStack stack = event.getRecipe().getResult();
+                BingoItem bingoItem = BingoItem.fromItemStack(stack);
+                if (BingoCard.isItemOnBingo(bingoItem)) {
+                    BingoProcess.processItemPlayer(player, bingoItem);
                 }
             }
         } catch (Exception e) {
@@ -53,19 +55,19 @@ public class BingoListener implements Listener {
         try {
             if (!(event.getWhoClicked() instanceof Player player)) return;
             if (event.getCurrentItem() == null) return;
-            // El editor tiene su propio handler, no procesar aquí
             if (event.getInventory().getHolder() instanceof BingoCardEditor) return;
 
             InventoryAction action = event.getAction();
             if (!isPlayerInventory(event.getClickedInventory(), player)) {
-                Material item = event.getCurrentItem().getType();
+                ItemStack stack = event.getCurrentItem();
                 if (action == InventoryAction.PICKUP_ALL ||
                         action == InventoryAction.PICKUP_HALF ||
                         action == InventoryAction.PICKUP_ONE ||
                         action == InventoryAction.PICKUP_SOME ||
                         action == InventoryAction.MOVE_TO_OTHER_INVENTORY) {
-                    if (BingoCard.isItemOnBingo(item)) {
-                        BingoProcess.processItemPlayer(player, item);
+                    BingoItem bingoItem = BingoItem.fromItemStack(stack);
+                    if (BingoCard.isItemOnBingo(bingoItem)) {
+                        BingoProcess.processItemPlayer(player, bingoItem);
                     }
                 }
             }
@@ -84,7 +86,6 @@ public class BingoListener implements Listener {
 
         int rawSlot = event.getRawSlot();
 
-        // Shift-click desde el inventario del jugador → colocar en primer slot bingo libre
         if (event.getAction() == InventoryAction.MOVE_TO_OTHER_INVENTORY
                 && event.getClickedInventory() != null
                 && event.getClickedInventory().equals(player.getInventory())) {
@@ -100,7 +101,6 @@ public class BingoListener implements Listener {
             return;
         }
 
-        // Click en slots del editor que NO son bingo → cancelar
         if (rawSlot < 54 && !BingoCardEditor.isBingoSlot(rawSlot)) {
             event.setCancelled(true);
         }
@@ -119,8 +119,6 @@ public class BingoListener implements Listener {
             player.sendMessage(ChatColor.RED + "✖ Tarjeta no guardada: solo hay " + filled + "/25 items");
         }
     }
-
-    // ---- Utilidades ----
 
     private boolean isPlayerInventory(Inventory inventory, Player player) {
         if (inventory == null) return false;

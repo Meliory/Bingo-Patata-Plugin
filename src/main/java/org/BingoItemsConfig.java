@@ -11,108 +11,109 @@ import java.util.stream.Collectors;
 
 public class BingoItemsConfig {
 
-    private static List<Material> enabledItems = new ArrayList<>();
-    private static List<Material> disabledItems = new ArrayList<>();
+    private static List<BingoItem> enabledItems  = new ArrayList<>();
+    private static List<BingoItem> disabledItems = new ArrayList<>();
 
-    // Items imposibles o no deseados en survival → desactivados por defecto
+    // Tipos base de poción (normalizados, sin LONG_/STRONG_), en orden fijo para codepoints
+    public static final List<String> POTION_BASES = List.of(
+            "UNCRAFTABLE", "WATER", "MUNDANE", "THICK", "AWKWARD",
+            "NIGHT_VISION", "INVISIBILITY", "LEAPING", "FIRE_RESISTANCE",
+            "SWIFTNESS", "SLOWNESS", "WATER_BREATHING", "HEALING", "HARMING",
+            "POISON", "REGENERATION", "STRENGTH", "WEAKNESS", "LUCK",
+            "TURTLE_MASTER", "SLOW_FALLING", "WIND_CHARGED", "WEAVING",
+            "OOZING", "INFESTED"
+    );
+
+    static final List<Material> POTION_MATERIALS = List.of(
+            Material.POTION, Material.SPLASH_POTION,
+            Material.LINGERING_POTION, Material.TIPPED_ARROW
+    );
+
+    // Offsets de codepoint por tipo de recipiente
+    private static final int POTION_CP    = 0xEA00;
+    private static final int SPLASH_CP    = 0xEB00;
+    private static final int LINGERING_CP = 0xEC00;
+    private static final int TIPPED_CP    = 0xED00;
+
     private static final Set<String> DEFAULT_DISABLED = new HashSet<>(Arrays.asList(
-            // Creative / comandos únicamente
             "COMMAND_BLOCK", "REPEATING_COMMAND_BLOCK", "CHAIN_COMMAND_BLOCK",
             "COMMAND_BLOCK_MINECART",
-            "BARRIER",
-            "BEDROCK",
+            "BARRIER", "BEDROCK",
             "STRUCTURE_BLOCK", "STRUCTURE_VOID", "JIGSAW",
             "DEBUG_STICK", "TEST_BLOCK", "TEST_INSTANCE_BLOCK",
-            "KNOWLEDGE_BOOK",
-            "LIGHT",
-            "TRIAL_SPAWNER", "SPAWNER",
-            "VAULT",
-            "END_PORTAL_FRAME",
-            "REINFORCED_DEEPSLATE",
-            "PETRIFIED_OAK_SLAB",
-            "BUDDING_AMETHYST",
-            // Bloques que no dropean como item
-            "FARMLAND",
+            "KNOWLEDGE_BOOK", "LIGHT",
+            "TRIAL_SPAWNER", "SPAWNER", "VAULT",
+            "END_PORTAL_FRAME", "REINFORCED_DEEPSLATE",
+            "PETRIFIED_OAK_SLAB", "BUDDING_AMETHYST",
+            "FARMLAND", "DIRT_PATH", "FROGSPAWN",
             "LARGE_FERN", "TALL_GRASS", "TALL_DRY_GRASS",
             "OPEN_EYEBLOSSOM", "CLOSED_EYEBLOSSOM",
             "SUSPICIOUS_SAND", "SUSPICIOUS_GRAVEL",
-            // Aire
+            "PLAYER_HEAD",
             "AIR", "CAVE_AIR", "VOID_AIR"
     ));
 
     public static void loadOrGenerate(BingoPatataPlugin plugin) {
         File file = new File(plugin.getDataFolder(), "items.yml");
-
-        if (!file.exists()) {
-            generate(plugin, file);
-        } else {
-            load(file);
-        }
-
+        if (!file.exists()) generate(plugin, file);
+        else load(file);
         plugin.getLogger().info("[BingoItemsConfig] Items cargados: " + enabledItems.size() +
                 " activos, " + disabledItems.size() + " desactivados");
     }
 
     private static void generate(BingoPatataPlugin plugin, File file) {
-        plugin.getLogger().info("[BingoItemsConfig] Generando items.yml con todos los materiales disponibles...");
+        plugin.getLogger().info("[BingoItemsConfig] Generando items.yml...");
 
         List<Material> allItems = Arrays.stream(Material.values())
                 .filter(m -> !m.name().startsWith("LEGACY_"))
                 .filter(Material::isItem)
+                .filter(m -> !POTION_MATERIALS.contains(m))
                 .sorted(Comparator.comparing(Material::name))
                 .collect(Collectors.toList());
 
-        List<String> enabled = new ArrayList<>();
+        List<String> enabled  = new ArrayList<>();
         List<String> disabled = new ArrayList<>();
 
         for (Material m : allItems) {
-            if (isDefaultDisabled(m)) {
-                disabled.add(m.name());
-            } else {
-                enabled.add(m.name());
+            (isDefaultDisabled(m) ? disabled : enabled).add(m.name());
+        }
+
+        // Todas las pociones van a disabled por defecto; el usuario activa las que quiera
+        for (Material potionMat : POTION_MATERIALS) {
+            for (String base : POTION_BASES) {
+                disabled.add(potionMat.name() + ":" + base);
             }
         }
 
         FileConfiguration config = new YamlConfiguration();
         config.set("enabled", enabled);
         config.set("disabled", disabled);
-
         try {
             config.save(file);
-            plugin.getLogger().info("[BingoItemsConfig] items.yml generado con " + allItems.size() + " materiales");
         } catch (IOException e) {
             plugin.getLogger().severe("[BingoItemsConfig] Error al guardar items.yml: " + e.getMessage());
         }
-
         loadFromLists(enabled, disabled);
     }
 
     private static void load(File file) {
         FileConfiguration config = YamlConfiguration.loadConfiguration(file);
-        List<String> enabled = config.getStringList("enabled");
-        List<String> disabled = config.getStringList("disabled");
-        loadFromLists(enabled, disabled);
+        loadFromLists(config.getStringList("enabled"), config.getStringList("disabled"));
     }
 
-    private static void loadFromLists(List<String> enabledNames, List<String> disabledNames) {
+    private static void loadFromLists(List<String> enabledKeys, List<String> disabledKeys) {
         enabledItems.clear();
         disabledItems.clear();
-
-        for (String name : enabledNames) {
-            Material m = Material.matchMaterial(name);
-            if (m != null) {
-                enabledItems.add(m);
-            } else {
-                BingoPatataPlugin.getInstance().getLogger().warning(
-                        "[BingoItemsConfig] Material desconocido en enabled: " + name);
+        for (String key : enabledKeys) {
+            try { enabledItems.add(BingoItem.fromKey(key)); }
+            catch (Exception e) {
+                BingoPatataPlugin.getInstance().getLogger()
+                        .warning("[BingoItemsConfig] Item desconocido en enabled: " + key);
             }
         }
-
-        for (String name : disabledNames) {
-            Material m = Material.matchMaterial(name);
-            if (m != null) {
-                disabledItems.add(m);
-            }
+        for (String key : disabledKeys) {
+            try { disabledItems.add(BingoItem.fromKey(key)); }
+            catch (Exception ignored) {}
         }
     }
 
@@ -127,29 +128,31 @@ public class BingoItemsConfig {
 
     public static void reload(BingoPatataPlugin plugin) {
         File file = new File(plugin.getDataFolder(), "items.yml");
-        if (file.exists()) {
-            load(file);
-            plugin.getLogger().info("[BingoItemsConfig] items.yml recargado");
-        } else {
-            loadOrGenerate(plugin);
-        }
+        if (file.exists()) { load(file); plugin.getLogger().info("[BingoItemsConfig] items.yml recargado"); }
+        else loadOrGenerate(plugin);
     }
 
-    public static List<Material> getEnabledItems() {
-        return Collections.unmodifiableList(enabledItems);
-    }
+    public static List<BingoItem> getEnabledItems()  { return Collections.unmodifiableList(enabledItems); }
+    public static List<BingoItem> getDisabledItems() { return Collections.unmodifiableList(disabledItems); }
 
-    public static List<Material> getDisabledItems() {
-        return Collections.unmodifiableList(disabledItems);
-    }
-
-    // Carácter Unicode fijo por item (ordinal estable entre versiones de MC)
+    // Codepoint de sprite para items normales (ordinal estable entre versiones de MC)
     public static char getItemChar(Material material) {
         return (char) (0xE000 + material.ordinal());
     }
 
-    // Chars globales fijos para el overlay de "completado"
-    // 0xF8FE/0xF8FF: al final del área privada BMP, sin colisión con ordinales de Material
-    public static final char NEGATIVE_SPACER = ''; // advance negativo en el RP (rebobina el cursor)
-    public static final char DONE_OVERLAY    = ''; // sprite de overlay encima del item
+    // Codepoint de sprite para pociones
+    public static char getPotionChar(Material material, String potionBase) {
+        int idx = POTION_BASES.indexOf(potionBase);
+        if (idx < 0) idx = 0;
+        int cp = switch (material) {
+            case SPLASH_POTION    -> SPLASH_CP;
+            case LINGERING_POTION -> LINGERING_CP;
+            case TIPPED_ARROW     -> TIPPED_CP;
+            default               -> POTION_CP;
+        };
+        return (char) (cp + idx);
+    }
+
+    public static final char NEGATIVE_SPACER = ''; // advance negativo en el RP
+    public static final char DONE_OVERLAY    = ''; // overlay de "completado"
 }

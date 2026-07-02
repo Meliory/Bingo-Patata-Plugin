@@ -1,212 +1,103 @@
 package org;
 
-import org.bukkit.Material;
-
 import java.util.*;
 
 public class BingoData {
-    private static final Map<String, Set<Material>> teamsItems = new HashMap<>();
+    private static final Map<String, Set<BingoItem>> teamsItems = new HashMap<>();
 
-    /**
-     * Representa una línea completada en el bingo
-     */
     public static class CompletedLine {
-        public enum LineType {
-            HORIZONTAL, VERTICAL, DIAGONAL
-        }
-
+        public enum LineType { HORIZONTAL, VERTICAL, DIAGONAL }
         private final LineType type;
-        private final int index; // Para horizontales/verticales: 0-4, para diagonales: 0-1
+        private final int index;
 
-        public CompletedLine(LineType type, int index) {
-            this.type = type;
-            this.index = index;
-        }
-
-        public LineType getType() {
-            return type;
-        }
-
-        public int getIndex() {
-            return index;
-        }
+        public CompletedLine(LineType type, int index) { this.type = type; this.index = index; }
+        public LineType getType() { return type; }
+        public int getIndex() { return index; }
 
         @Override
         public boolean equals(Object o) {
             if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
-            CompletedLine that = (CompletedLine) o;
+            if (!(o instanceof CompletedLine that)) return false;
             return index == that.index && type == that.type;
         }
-
         @Override
-        public int hashCode() {
-            return Objects.hash(type, index);
-        }
+        public int hashCode() { return Objects.hash(type, index); }
     }
 
-    public static boolean hasTeamItem(Team team, Material item){
-        String teamName = team.getName();
-        return teamsItems.getOrDefault(teamName, new HashSet<>()).contains(item);
+    public static boolean hasTeamItem(Team team, BingoItem item) {
+        return teamsItems.getOrDefault(team.getName(), new HashSet<>()).contains(item);
     }
 
-    public static void addTeamItem(Team team, Material item){
-        String teamName = team.getName();
-        teamsItems.computeIfAbsent(teamName, k -> new HashSet<>()).add(item);
+    public static void addTeamItem(Team team, BingoItem item) {
+        teamsItems.computeIfAbsent(team.getName(), k -> new HashSet<>()).add(item);
     }
 
-    public static void removeTeamItem(Team team, Material item){
-        String teamName = team.getName();
-        teamsItems.computeIfAbsent(teamName, k -> new HashSet<>()).remove(item);
+    public static void removeTeamItem(Team team, BingoItem item) {
+        teamsItems.computeIfAbsent(team.getName(), k -> new HashSet<>()).remove(item);
     }
 
-    public static Set<Material> getTeamItems(Team team){
+    public static Set<BingoItem> getTeamItems(Team team) {
         return teamsItems.getOrDefault(team.getName(), new HashSet<>());
     }
 
-    public static int getTeamPoints(Team team){
-        int points = 0;
-
-        Set<Material> teamItems = teamsItems.getOrDefault(team.getName(), new HashSet<>());
-        List<Material> bingoItems = BingoCard.getActiveCard();
-
-        if(teamItems != null){
-            //Suma de puntos x item (+1 por item)
-            points += teamItems.size();
-
-            //Suma de filas (+2 por fila --> vertical/horizontal/diagonal)
-            points += getCompletedLinesCount(teamItems, bingoItems) * 2;
-
-            //Suma de bingo (+5 por bingo)
-            if(teamItems.size() == bingoItems.size()) {
-                points += 5;
-            }
-        }
-
+    public static int getTeamPoints(Team team) {
+        Set<BingoItem> teamItems = teamsItems.getOrDefault(team.getName(), new HashSet<>());
+        List<BingoItem> bingoItems = BingoCard.getActiveCard();
+        int points = teamItems.size();
+        points += getCompletedLinesCount(teamItems, bingoItems) * 2;
+        if (teamItems.size() == bingoItems.size()) points += 5;
         return points;
     }
 
-    public static int getCompletedLinesCount(Set<Material> teamItems, List<Material> bingoItems) {
-        int completedLines = 0;
-
-        // LÍNEAS HORIZONTALES (5 filas)
-        for(int fila = 0; fila < 5; fila++) {
-            if(isHorizontalLineComplete(teamItems, bingoItems, fila)) {
-                completedLines++;
-            }
-        }
-
-        // LÍNEAS VERTICALES (5 columnas)
-        for(int columna = 0; columna < 5; columna++) {
-            if(isVerticalLineComplete(teamItems, bingoItems, columna)) {
-                completedLines++;
-            }
-        }
-
-        // LÍNEAS DIAGONALES (2 diagonales)
-        if(isDiagonal1Complete(teamItems, bingoItems)) {
-            completedLines++;
-        }
-
-        if(isDiagonal2Complete(teamItems, bingoItems)) {
-            completedLines++;
-        }
-
-        return completedLines;
+    public static int getCompletedLinesCount(Set<BingoItem> teamItems, List<BingoItem> bingoItems) {
+        int lines = 0;
+        for (int f = 0; f < 5; f++) if (isHorizontalLineComplete(teamItems, bingoItems, f)) lines++;
+        for (int c = 0; c < 5; c++) if (isVerticalLineComplete(teamItems, bingoItems, c)) lines++;
+        if (isDiagonal1Complete(teamItems, bingoItems)) lines++;
+        if (isDiagonal2Complete(teamItems, bingoItems)) lines++;
+        return lines;
     }
 
-    private static boolean isHorizontalLineComplete(Set<Material> teamItems, List<Material> bingoItems, int fila) {
-        for(int columna = 0; columna < 5; columna++) {
-            int index = fila * 5 + columna; // Convertir (fila,columna) a index
-            Material item = bingoItems.get(index);
-
-            if(!teamItems.contains(item)) {
-                return false; // Falta este item en la fila
-            }
-        }
-        return true; // Todos los items de la fila están completos
+    public static Set<CompletedLine> getCompletedLines(Set<BingoItem> teamItems, List<BingoItem> bingoItems) {
+        Set<CompletedLine> result = new HashSet<>();
+        for (int f = 0; f < 5; f++)
+            if (isHorizontalLineComplete(teamItems, bingoItems, f))
+                result.add(new CompletedLine(CompletedLine.LineType.HORIZONTAL, f));
+        for (int c = 0; c < 5; c++)
+            if (isVerticalLineComplete(teamItems, bingoItems, c))
+                result.add(new CompletedLine(CompletedLine.LineType.VERTICAL, c));
+        if (isDiagonal1Complete(teamItems, bingoItems))
+            result.add(new CompletedLine(CompletedLine.LineType.DIAGONAL, 0));
+        if (isDiagonal2Complete(teamItems, bingoItems))
+            result.add(new CompletedLine(CompletedLine.LineType.DIAGONAL, 1));
+        return result;
     }
 
-    private static boolean isVerticalLineComplete(Set<Material> teamItems, List<Material> bingoItems, int columna) {
-        for(int fila = 0; fila < 5; fila++) {
-            int index = fila * 5 + columna; // Convertir (fila,columna) a index
-            Material item = bingoItems.get(index);
-
-            if(!teamItems.contains(item)) {
-                return false; // Falta este item en la columna
-            }
-        }
-        return true; // Todos los items de la columna están completos
-    }
-
-    private static boolean isDiagonal1Complete(Set<Material> teamItems, List<Material> bingoItems) {
-        int[] diagonalIndices = {0, 6, 12, 18, 24};
-
-        for(int index : diagonalIndices) {
-            Material item = bingoItems.get(index);
-            if(!teamItems.contains(item)) {
-                return false;
-            }
-        }
+    private static boolean isHorizontalLineComplete(Set<BingoItem> items, List<BingoItem> card, int row) {
+        for (int col = 0; col < 5; col++) if (!items.contains(card.get(row * 5 + col))) return false;
         return true;
     }
 
-    private static boolean isDiagonal2Complete(Set<Material> teamItems, List<Material> bingoItems) {
-        int[] diagonalIndices = {4, 8, 12, 16, 20};
-
-        for(int index : diagonalIndices) {
-            Material item = bingoItems.get(index);
-            if(!teamItems.contains(item)) {
-                return false;
-            }
-        }
+    private static boolean isVerticalLineComplete(Set<BingoItem> items, List<BingoItem> card, int col) {
+        for (int row = 0; row < 5; row++) if (!items.contains(card.get(row * 5 + col))) return false;
         return true;
     }
 
-    public static void resetTeamItems(Team team){
-        if(team == null) return;
+    private static boolean isDiagonal1Complete(Set<BingoItem> items, List<BingoItem> card) {
+        for (int idx : new int[]{0, 6, 12, 18, 24}) if (!items.contains(card.get(idx))) return false;
+        return true;
+    }
 
-        String teamName = team.getName();
-        Set<Material> items = teamsItems.get(teamName);
+    private static boolean isDiagonal2Complete(Set<BingoItem> items, List<BingoItem> card) {
+        for (int idx : new int[]{4, 8, 12, 16, 20}) if (!items.contains(card.get(idx))) return false;
+        return true;
+    }
 
-        if(items != null){
-            items.clear();
-        } else {
-            teamsItems.put(teamName, new HashSet<>());
-        }
-
+    public static void resetTeamItems(Team team) {
+        if (team == null) return;
+        Set<BingoItem> items = teamsItems.get(team.getName());
+        if (items != null) items.clear();
+        else teamsItems.put(team.getName(), new HashSet<>());
         BingoScoreboard.updateTeamScoreboard(team);
-    }
-
-    /**
-     * Obtiene todas las líneas completadas por un equipo
-     */
-    public static Set<CompletedLine> getCompletedLines(Set<Material> teamItems, List<Material> bingoItems) {
-        Set<CompletedLine> completedLines = new HashSet<>();
-
-        // LÍNEAS HORIZONTALES (5 filas)
-        for(int fila = 0; fila < 5; fila++) {
-            if(isHorizontalLineComplete(teamItems, bingoItems, fila)) {
-                completedLines.add(new CompletedLine(CompletedLine.LineType.HORIZONTAL, fila));
-            }
-        }
-
-        // LÍNEAS VERTICALES (5 columnas)
-        for(int columna = 0; columna < 5; columna++) {
-            if(isVerticalLineComplete(teamItems, bingoItems, columna)) {
-                completedLines.add(new CompletedLine(CompletedLine.LineType.VERTICAL, columna));
-            }
-        }
-
-        // LÍNEAS DIAGONALES (2 diagonales)
-        if(isDiagonal1Complete(teamItems, bingoItems)) {
-            completedLines.add(new CompletedLine(CompletedLine.LineType.DIAGONAL, 0));
-        }
-
-        if(isDiagonal2Complete(teamItems, bingoItems)) {
-            completedLines.add(new CompletedLine(CompletedLine.LineType.DIAGONAL, 1));
-        }
-
-        return completedLines;
     }
 }

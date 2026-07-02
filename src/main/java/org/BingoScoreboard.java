@@ -24,6 +24,12 @@ public class BingoScoreboard {
     // Task para actualización periódica
     private static BukkitRunnable periodicUpdateTask;
 
+    // Durante el reveal: cuántos items son visibles (MAX_VALUE = todos, 0 = ninguno)
+    private static int revealIndex = 0;
+
+    public static void setRevealIndex(int index) { revealIndex = index; }
+    public static void resetRevealIndex()        { revealIndex = Integer.MAX_VALUE; }
+
 
     public static void showBingoCard(Player player) {
         hideBingoCard(player);
@@ -225,9 +231,9 @@ public class BingoScoreboard {
                 }
             }
 
-            Set<Material> teamItems = BingoData.getTeamItems(team);
+            Set<BingoItem> teamItems = BingoData.getTeamItems(team);
             int teamPoints = BingoData.getTeamPoints(team);
-            List<Material> bingoItems = BingoCard.getActiveCard();
+            List<BingoItem> bingoItems = BingoCard.getActiveCard();
 
             int score = 40;
 
@@ -245,15 +251,21 @@ public class BingoScoreboard {
         objective.getScore(ChatColor.RESET + " ").setScore(score--);
 
         //Filas de items con doble espaciado
+        String reset = ChatColor.RESET.toString();
         for(int i = 0; i <= 4; i++){
             StringBuilder itemLine = new StringBuilder();
+            // Prefijo único por fila para evitar conflictos en el scoreboard durante el reveal
+            itemLine.append(reset.repeat(i + 2));
 
             for(int j = 1; j <= 5; j++) {
-                Material item = bingoItems.get(j + (5 * i) - 1);
-                itemLine.append(BingoItemsConfig.getItemChar(item));
-                if (teamItems.contains(item)) {
-                    itemLine.append(BingoItemsConfig.NEGATIVE_SPACER);
-                    itemLine.append(BingoItemsConfig.DONE_OVERLAY);
+                int idx = j + (5 * i) - 1; // posición 0-24 en la carta
+                if (idx < revealIndex) {
+                    BingoItem item = bingoItems.get(idx);
+                    itemLine.append(item.getChar());
+                    if (teamItems.contains(item)) {
+                        itemLine.append(BingoItemsConfig.NEGATIVE_SPACER);
+                        itemLine.append(BingoItemsConfig.DONE_OVERLAY);
+                    }
                 }
                 itemLine.append(" ");
             }

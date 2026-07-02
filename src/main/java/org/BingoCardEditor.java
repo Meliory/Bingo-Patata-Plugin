@@ -12,7 +12,6 @@ import java.util.*;
 
 public class BingoCardEditor implements InventoryHolder {
 
-    // Slots de la cuadrícula 5x5 centrada en un inventario de 9x6
     public static final int[] BINGO_SLOTS = {
              2,  3,  4,  5,  6,
             11, 12, 13, 14, 15,
@@ -22,18 +21,12 @@ public class BingoCardEditor implements InventoryHolder {
     };
 
     private static final Set<Integer> BINGO_SLOT_SET = new HashSet<>();
-
-    static {
-        for (int slot : BINGO_SLOTS) {
-            BINGO_SLOT_SET.add(slot);
-        }
-    }
+    static { for (int slot : BINGO_SLOTS) BINGO_SLOT_SET.add(slot); }
 
     private final Inventory inventory;
 
     public BingoCardEditor() {
-        this.inventory = Bukkit.createInventory(this, 54,
-                Component.text("Editor de Tarjeta Bingo"));
+        this.inventory = Bukkit.createInventory(this, 54, Component.text("Editor de Tarjeta Bingo"));
 
         ItemStack glass = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
         ItemMeta meta = glass.getItemMeta();
@@ -41,27 +34,21 @@ public class BingoCardEditor implements InventoryHolder {
         glass.setItemMeta(meta);
 
         for (int i = 0; i < 54; i++) {
-            if (!BINGO_SLOT_SET.contains(i)) {
-                inventory.setItem(i, glass);
-            }
+            if (!BINGO_SLOT_SET.contains(i)) inventory.setItem(i, glass);
         }
 
-        List<Material> activeCard = BingoCard.getActiveCard();
+        List<BingoItem> activeCard = BingoCard.getActiveCard();
         for (int i = 0; i < BINGO_SLOTS.length && i < activeCard.size(); i++) {
-            inventory.setItem(BINGO_SLOTS[i], new ItemStack(activeCard.get(i)));
+            inventory.setItem(BINGO_SLOTS[i], activeCard.get(i).toItemStack());
         }
     }
 
-    public static boolean isBingoSlot(int slot) {
-        return BINGO_SLOT_SET.contains(slot);
-    }
+    public static boolean isBingoSlot(int slot) { return BINGO_SLOT_SET.contains(slot); }
 
     public int getFirstEmptyBingoSlot() {
         for (int slot : BINGO_SLOTS) {
             ItemStack item = inventory.getItem(slot);
-            if (item == null || item.getType() == Material.AIR) {
-                return slot;
-            }
+            if (item == null || item.getType() == Material.AIR) return slot;
         }
         return -1;
     }
@@ -70,19 +57,17 @@ public class BingoCardEditor implements InventoryHolder {
         int count = 0;
         for (int slot : BINGO_SLOTS) {
             ItemStack item = inventory.getItem(slot);
-            if (item != null && item.getType() != Material.AIR) {
-                count++;
-            }
+            if (item != null && item.getType() != Material.AIR) count++;
         }
         return count;
     }
 
     public void saveCard() {
-        List<Material> newCard = new ArrayList<>();
+        List<BingoItem> newCard = new ArrayList<>();
         for (int slot : BINGO_SLOTS) {
             ItemStack item = inventory.getItem(slot);
             if (item != null && item.getType() != Material.AIR) {
-                newCard.add(item.getType());
+                newCard.add(BingoItem.fromItemStack(item));
             }
         }
         if (newCard.size() == 25) {
@@ -92,7 +77,5 @@ public class BingoCardEditor implements InventoryHolder {
     }
 
     @Override
-    public Inventory getInventory() {
-        return inventory;
-    }
+    public Inventory getInventory() { return inventory; }
 }
