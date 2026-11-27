@@ -22,7 +22,7 @@ public class BingoRespawnManager implements Listener {
             Location teamSpawn = new Location(teamWorld, 0.5, teamWorld.getHighestBlockYAt(0, 0) + 2, 0.5);
 
             // Establecer como spawn point del jugador (forzado)
-            player.setBedSpawnLocation(teamSpawn, true);
+            player.setRespawnLocation(teamSpawn, true);
         }
     }
 
@@ -64,7 +64,7 @@ public class BingoRespawnManager implements Listener {
         }
 
         // Verificar si el jugador tiene un spawnpoint válido (cama o respawn anchor)
-        Location spawnLocation = player.getBedSpawnLocation();
+        Location spawnLocation = player.getRespawnLocation();
 
         // Si tiene spawnpoint válido, dejar que Minecraft maneje el respawn normalmente
         if (spawnLocation != null) {

@@ -1,7 +1,8 @@
 package org;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -114,9 +115,9 @@ public class BingoListener implements Listener {
         int filled = editor.filledSlots();
         if (filled == 25) {
             editor.saveCard();
-            player.sendMessage(ChatColor.GREEN + "✔ Tarjeta guardada (" + filled + "/25 items)");
+            player.sendMessage(Component.text("✔ Tarjeta guardada (" + filled + "/25 items)", NamedTextColor.GREEN));
         } else {
-            player.sendMessage(ChatColor.RED + "✖ Tarjeta no guardada: solo hay " + filled + "/25 items");
+            player.sendMessage(Component.text("✖ Tarjeta no guardada: solo hay " + filled + "/25 items", NamedTextColor.RED));
         }
     }
 

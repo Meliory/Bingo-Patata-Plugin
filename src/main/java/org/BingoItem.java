@@ -70,6 +70,13 @@ public class BingoItem {
                 : BingoItemsConfig.getPotionChar(material, potionBase);
     }
 
+    /** Color RGB del líquido de la poción, como lo pinta el cliente. */
+    public int potionColor() {
+        return toItemStack().getItemMeta() instanceof PotionMeta meta
+                ? meta.computeEffectiveColor().asRGB()
+                : 0x385DC6; // agua
+    }
+
     /** Crea el ItemStack real de esta poción (para mostrar en inventario/hover). */
     public ItemStack toItemStack() {
         ItemStack stack = new ItemStack(material);

@@ -1,5 +1,9 @@
 package org;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.title.Title;
 import org.bukkit.*;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -9,6 +13,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
+
+import java.time.Duration;
 
 import java.util.*;
 
@@ -59,22 +65,23 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
 
         if(args[0].equalsIgnoreCase("load-worlds")) {
             BingoWorldManager.forceLoadAllTeamWorlds();
-            sender.sendMessage(ChatColor.GREEN + "Todos los mundos han sido cargados");
+            sender.sendMessage(Component.text("Todos los mundos han sido cargados", NamedTextColor.GREEN));
             return true;
         }
 
         if(args[0].equalsIgnoreCase("reload")) {
             if (!sender.isOp()) {
-                sender.sendMessage(ChatColor.RED + "No tienes permiso para usar este comando");
+                sender.sendMessage(Component.text("No tienes permiso para usar este comando", NamedTextColor.RED));
                 return true;
             }
             BingoConfig.reloadConfig();
+            BingoSprites.load(BingoPatataPlugin.getInstance());
             BingoCard.reload();
             BingoScoreboard.refreshCardDisplay();
             MessageManager.loadMessages();
             BingoScoreboard.reloadAllScoreboards();
-            sender.sendMessage(ChatColor.GREEN + "Configuración recargada correctamente");
-            sender.sendMessage(ChatColor.YELLOW + "Modo compartir mundos: " + BingoConfig.isShareWorld());
+            sender.sendMessage(Component.text("Configuración recargada correctamente", NamedTextColor.GREEN));
+            sender.sendMessage(Component.text("Modo compartir mundos: " + BingoConfig.isShareWorld(), NamedTextColor.YELLOW));
             return true;
         }
 
@@ -123,33 +130,33 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
 
     public boolean handlePauseCommand(CommandSender sender, String[] args) {
         if(!BingoTimer.isRunning()) {
-            sender.sendMessage(ChatColor.RED + "No hay ninguna partida en curso");
+            sender.sendMessage(Component.text("No hay ninguna partida en curso", NamedTextColor.RED));
             return true;
         }
 
         if(BingoTimer.isPaused()) {
-            sender.sendMessage(ChatColor.YELLOW + "La partida ya está en pausa");
+            sender.sendMessage(Component.text("La partida ya está en pausa", NamedTextColor.YELLOW));
             return true;
         }
 
         BingoTimer.pauseTimer();
-        sender.sendMessage(ChatColor.YELLOW + "✔ Partida pausada");
+        sender.sendMessage(Component.text("✔ Partida pausada", NamedTextColor.YELLOW));
         return true;
     }
 
     public boolean handleResumeCommand(CommandSender sender, String[] args) {
         if(!BingoTimer.isRunning()) {
-            sender.sendMessage(ChatColor.RED + "No hay ninguna partida en curso");
+            sender.sendMessage(Component.text("No hay ninguna partida en curso", NamedTextColor.RED));
             return true;
         }
 
         if(!BingoTimer.isPaused()) {
-            sender.sendMessage(ChatColor.YELLOW + "La partida no está en pausa");
+            sender.sendMessage(Component.text("La partida no está en pausa", NamedTextColor.YELLOW));
             return true;
         }
 
         BingoTimer.unpauseTimer();
-        sender.sendMessage(ChatColor.GREEN + "✔ Partida reanudada");
+        sender.sendMessage(Component.text("✔ Partida reanudada", NamedTextColor.GREEN));
         return true;
     }
 
@@ -228,27 +235,20 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
 
     public boolean handleStopCommand(CommandSender sender, String[] args) {
         if (!BingoTimer.isRunning()) {
-            sender.sendMessage(ChatColor.RED + "No hay ninguna partida en curso");
+            sender.sendMessage(Component.text("No hay ninguna partida en curso", NamedTextColor.RED));
             return true;
         }
 
-        // Detener timer
         BingoTimer.stopTimer();
-
-        // Detener actualización periódica de scoreboards
         BingoScoreboard.stopPeriodicUpdate();
-
-        // Ocultar items de la carta hasta el próximo start
         BingoScoreboard.setRevealIndex(0);
 
-        // Broadcast
         for (Player p : Bukkit.getOnlinePlayers()) {
-            p.sendMessage(ChatColor.RED + ChatColor.BOLD.toString() + "✖ PARTIDA DETENIDA");
-            // Limpiar scoreboard del jugador
+            p.sendMessage(Component.text("✖ PARTIDA DETENIDA", NamedTextColor.RED).decorate(TextDecoration.BOLD));
             p.setScoreboard(Bukkit.getScoreboardManager().getNewScoreboard());
         }
 
-        sender.sendMessage(ChatColor.YELLOW + "Partida detenida correctamente");
+        sender.sendMessage(Component.text("Partida detenida correctamente", NamedTextColor.YELLOW));
         return true;
     }
 
@@ -257,34 +257,30 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
     }
 
     public boolean handlePointsCommand(CommandSender sender, String[] args) {
-        // Broadcast del encabezado para que todos lo vean
-        Bukkit.broadcastMessage(ChatColor.GOLD + "=== RESULTADOS FINALES ===");
+        Bukkit.broadcast(Component.text("=== RESULTADOS FINALES ===", NamedTextColor.GOLD));
 
         List<Team> teams = TeamManager.getAllTeams();
         if(teams.isEmpty()) {
-            Bukkit.broadcastMessage("No hay equipos");
+            Bukkit.broadcast(Component.text("No hay equipos"));
             return true;
         }
 
-        // Ordenar equipos por puntuación (mayor a menor)
         teams.sort((t1, t2) -> Integer.compare(
                 BingoData.getTeamPoints(t2),
                 BingoData.getTeamPoints(t1)
         ));
 
-        // Mostrar resultados con posiciones
         for(int i = 0; i < teams.size(); i++) {
             Team team = teams.get(i);
             int points = BingoData.getTeamPoints(team);
             int itemsCompleted = BingoData.getTeamItems(team).size();
             int totalItems = BingoCard.getActiveCard().size();
 
-            String position;
-            position = (i + 1) + "°";
-
-            Bukkit.broadcastMessage(position + " " + team.getColoredName() +
-                    ChatColor.WHITE + ": " + ChatColor.GOLD + points + " puntos " +
-                    ChatColor.GRAY + "(" + itemsCompleted + "/" + totalItems + " items)");
+            Bukkit.broadcast(Component.text((i + 1) + "° ")
+                    .append(team.getColoredName())
+                    .append(Component.text(": ", NamedTextColor.WHITE))
+                    .append(Component.text(points + " puntos ", NamedTextColor.GOLD))
+                    .append(Component.text("(" + itemsCompleted + "/" + totalItems + " items)", NamedTextColor.GRAY)));
         }
         return true;
     }
@@ -309,12 +305,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
         }
 
         String teamName = args[2];
-        ChatColor teamColor = parseColor(args[3]);
-
-        if(teamColor == null){
-            sender.sendMessage("Introduce un color válido");
-            return true;
-        }
+        NamedTextColor teamColor = parseColor(args[3]);
 
         Team team = TeamManager.createTeam(teamName, teamColor);
         if(team == null){
@@ -341,9 +332,9 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
         }
 
         if(TeamManager.getTeamByName(teamName) != null){
-            ChatColor teamColor = TeamManager.getTeamByName(teamName).getColor();
+            Team t = TeamManager.getTeamByName(teamName);
             TeamManager.deleteTeam(teamName);
-            sender.sendMessage("Team " + teamColor + teamName + ChatColor.WHITE + " eliminado!");
+            sender.sendMessage(Component.text("Team ").append(t.getColoredName()).append(Component.text(" eliminado!", NamedTextColor.WHITE)));
         }
         return true;
     }
@@ -415,12 +406,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
         }
 
         String teamName = args[2];
-        ChatColor newColor = parseColor(args[3]);
-
-        if(newColor == null){
-            sender.sendMessage("Introduce un color válido");
-            return true;
-        }
+        NamedTextColor newColor = parseColor(args[3]);
 
         if(TeamManager.getTeamByName(teamName) == null){
             sender.sendMessage("Team no encontrado");
@@ -462,15 +448,14 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
     }
 
     private void showInfoSingleTeam(CommandSender sender, Team team){
-        ChatColor teamColor = team.getColor();
-        sender.sendMessage(teamColor + " -- " + team.getName() + " --");
+        sender.sendMessage(Component.text(" -- " + team.getName() + " --", team.getColor()));
         List<UUID> players = team.getPlayers();
         for(UUID playerUUID : players){
             Player player = Bukkit.getPlayer(playerUUID);
             if(player != null && player.isOnline()) {
                 sender.sendMessage("  - " + player.getName());
             } else {
-                sender.sendMessage("  - " + ChatColor.GRAY + "[Offline: " + playerUUID + "]");
+                sender.sendMessage(Component.text("  - ").append(Component.text("[Offline: " + playerUUID + "]", NamedTextColor.GRAY)));
             }
         }
     }
@@ -512,8 +497,8 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
     private boolean setTimer(CommandSender sender, String[] args){
         // Nuevo formato: /bingo timer set <horas> <minutos> <segundos>
         if(args.length < 5){
-            sender.sendMessage(ChatColor.RED + "Usa: /bingo timer set <horas> <minutos> <segundos>");
-            sender.sendMessage(ChatColor.YELLOW + "Ejemplo: /bingo timer set 1 30 0 (1 hora 30 minutos)");
+            sender.sendMessage(Component.text("Usa: /bingo timer set <horas> <minutos> <segundos>", NamedTextColor.RED));
+            sender.sendMessage(Component.text("Ejemplo: /bingo timer set 1 30 0 (1 hora 30 minutos)", NamedTextColor.YELLOW));
             return true;
         }
 
@@ -523,25 +508,25 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             int seconds = Integer.parseInt(args[4]);
 
             if(hours < 0 || minutes < 0 || seconds < 0 || minutes >= 60 || seconds >= 60){
-                sender.sendMessage(ChatColor.RED + "Valores inválidos. Minutos y segundos deben ser 0-59");
+                sender.sendMessage(Component.text("Valores inválidos. Minutos y segundos deben ser 0-59", NamedTextColor.RED));
                 return true;
             }
 
-            // Convertir todo a segundos
             int totalSeconds = (hours * 3600) + (minutes * 60) + seconds;
 
             if(totalSeconds <= 0){
-                sender.sendMessage(ChatColor.RED + "El tiempo total debe ser mayor a 0");
+                sender.sendMessage(Component.text("El tiempo total debe ser mayor a 0", NamedTextColor.RED));
                 return true;
             }
 
             BingoTimer.setTimer(totalSeconds);
 
             String timeString = String.format("%02d:%02d:%02d", hours, minutes, seconds);
-            sender.sendMessage(ChatColor.GREEN + "✔ Timer establecido en: " + ChatColor.WHITE + timeString);
+            sender.sendMessage(Component.text("✔ Timer establecido en: ", NamedTextColor.GREEN)
+                    .append(Component.text(timeString, NamedTextColor.WHITE)));
 
         } catch (NumberFormatException e) {
-            sender.sendMessage(ChatColor.RED + "Error: Debes introducir números válidos");
+            sender.sendMessage(Component.text("Error: Debes introducir números válidos", NamedTextColor.RED));
             return true;
         }
 
@@ -604,7 +589,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
 
         List<BingoItem> card = BingoCard.getActiveCard();
         if (card.isEmpty()) {
-            sender.sendMessage(ChatColor.RED + "No hay tarjeta activa");
+            sender.sendMessage(Component.text("No hay tarjeta activa", NamedTextColor.RED));
             return true;
         }
 
@@ -634,15 +619,15 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
 
     private boolean skipReveal(CommandSender sender) {
         if (!sender.isOp()) {
-            sender.sendMessage(ChatColor.RED + "No tienes permiso para usar este comando");
+            sender.sendMessage(Component.text("No tienes permiso para usar este comando", NamedTextColor.RED));
             return true;
         }
         if (!BingoCardReveal.isRunning()) {
-            sender.sendMessage(ChatColor.YELLOW + "No hay ningún reveal en curso");
+            sender.sendMessage(Component.text("No hay ningún reveal en curso", NamedTextColor.YELLOW));
             return true;
         }
         BingoCardReveal.skip();
-        sender.sendMessage(ChatColor.GREEN + "✔ Reveal omitido");
+        sender.sendMessage(Component.text("✔ Reveal omitido", NamedTextColor.GREEN));
         return true;
     }
 
@@ -652,7 +637,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             return true;
         }
         if (!sender.isOp()) {
-            sender.sendMessage(ChatColor.RED + "No tienes permiso para usar este comando");
+            sender.sendMessage(Component.text("No tienes permiso para usar este comando", NamedTextColor.RED));
             return true;
         }
 
@@ -669,13 +654,13 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             try {
                 page = Integer.parseInt(args[2]);
             } catch (NumberFormatException e) {
-                sender.sendMessage(ChatColor.RED + "Usa: /bingo card sprites <página> (1-" + totalPages + ")");
+                sender.sendMessage(Component.text("Usa: /bingo card sprites <página> (1-" + totalPages + ")", NamedTextColor.RED));
                 return true;
             }
         }
 
         if (page < 1 || page > totalPages) {
-            sender.sendMessage(ChatColor.RED + "Página inválida. Rango: 1-" + totalPages);
+            sender.sendMessage(Component.text("Página inválida. Rango: 1-" + totalPages, NamedTextColor.RED));
             return true;
         }
 
@@ -692,8 +677,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             int end = Math.min(i + perRow, to);
             for (int j = i; j < end; j++) {
                 BingoItem item = all.get(j);
-                net.kyori.adventure.text.Component sprite = net.kyori.adventure.text.Component
-                        .text(String.valueOf(item.getChar()))
+                net.kyori.adventure.text.Component sprite = BingoItemText.sprite(item, false)
                         .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(
                                 net.kyori.adventure.text.Component.text(item.toKey().toLowerCase())));
                 line.append(sprite);
@@ -717,11 +701,11 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             return true;
         }
         if (!sender.isOp()) {
-            sender.sendMessage(ChatColor.RED + "No tienes permiso para usar este comando");
+            sender.sendMessage(Component.text("No tienes permiso para usar este comando", NamedTextColor.RED));
             return true;
         }
         if (BingoTimer.isRunning()) {
-            sender.sendMessage(ChatColor.RED + "No se puede editar la tarjeta con una partida en curso");
+            sender.sendMessage(Component.text("No se puede editar la tarjeta con una partida en curso", NamedTextColor.RED));
             return true;
         }
         player.openInventory(new BingoCardEditor().getInventory());
@@ -730,36 +714,36 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
 
     private boolean randomCard(CommandSender sender) {
         if (!sender.isOp()) {
-            sender.sendMessage(ChatColor.RED + "No tienes permiso para usar este comando");
+            sender.sendMessage(Component.text("No tienes permiso para usar este comando", NamedTextColor.RED));
             return true;
         }
         if (BingoTimer.isRunning()) {
-            sender.sendMessage(ChatColor.RED + "No se puede cambiar la tarjeta con una partida en curso");
+            sender.sendMessage(Component.text("No se puede cambiar la tarjeta con una partida en curso", NamedTextColor.RED));
             return true;
         }
         BingoCard.generateRandomCard();
         BingoScoreboard.refreshCardDisplay();
-        sender.sendMessage(ChatColor.GREEN + "✔ Tarjeta aleatoria generada");
-        sender.sendMessage(ChatColor.GRAY + "Items: " + ChatColor.WHITE +
-                BingoCard.getActiveCard().stream()
+        sender.sendMessage(Component.text("✔ Tarjeta aleatoria generada", NamedTextColor.GREEN));
+        sender.sendMessage(Component.text("Items: ", NamedTextColor.GRAY).append(
+                Component.text(BingoCard.getActiveCard().stream()
                         .map(item -> item.toKey().toLowerCase())
                         .reduce((a, b) -> a + ", " + b)
-                        .orElse(""));
+                        .orElse(""), NamedTextColor.WHITE)));
         return true;
     }
 
     private boolean resetCard(CommandSender sender) {
         if (!sender.isOp()) {
-            sender.sendMessage(ChatColor.RED + "No tienes permiso para usar este comando");
+            sender.sendMessage(Component.text("No tienes permiso para usar este comando", NamedTextColor.RED));
             return true;
         }
         if (BingoTimer.isRunning()) {
-            sender.sendMessage(ChatColor.RED + "No se puede cambiar la tarjeta con una partida en curso");
+            sender.sendMessage(Component.text("No se puede cambiar la tarjeta con una partida en curso", NamedTextColor.RED));
             return true;
         }
         BingoCard.resetToDefault();
         BingoScoreboard.refreshCardDisplay();
-        sender.sendMessage(ChatColor.GREEN + "✔ Tarjeta restablecida a la configuración por defecto");
+        sender.sendMessage(Component.text("✔ Tarjeta restablecida a la configuración por defecto", NamedTextColor.GREEN));
         return true;
     }
 
@@ -802,7 +786,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             sender.sendMessage("Se ha dado el item");
 
         } catch (Exception e) {
-            sender.sendMessage(ChatColor.RED + "Item no válido: " + args[3] + " (usa formato MATERIAL o POTION:TIPO)");
+            sender.sendMessage(Component.text("Item no válido: " + args[3] + " (usa formato MATERIAL o POTION:TIPO)", NamedTextColor.RED));
         }
 
         return true;
@@ -834,7 +818,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             sender.sendMessage("Se ha quitado el item");
 
         } catch (Exception e) {
-            sender.sendMessage(ChatColor.RED + "Item no válido: " + args[3] + " (usa formato MATERIAL o POTION:TIPO)");
+            sender.sendMessage(Component.text("Item no válido: " + args[3] + " (usa formato MATERIAL o POTION:TIPO)", NamedTextColor.RED));
         }
 
         return true;
@@ -923,19 +907,18 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
     }
 
     private void showCountdownTitle(String text) {
-        ChatColor color = text.equals("¡YA!") ? ChatColor.GREEN : ChatColor.GOLD;
+        NamedTextColor color = text.equals("¡YA!") ? NamedTextColor.GREEN : NamedTextColor.GOLD;
+        Title title = Title.title(
+                Component.text(text, color).decorate(TextDecoration.BOLD),
+                Component.space(),
+                Title.Times.times(Duration.ofMillis(500), Duration.ofMillis(1500), Duration.ofMillis(500))
+        );
 
         for(Team team : TeamManager.getAllTeams()) {
             for(UUID uuid : team.getPlayers()) {
                 Player player = Bukkit.getPlayer(uuid);
                 if(player != null && player.isOnline()) {
-                    player.sendTitle(
-                            color + "" + ChatColor.BOLD + text,
-                            " ",
-                            10, // fadeIn (0.5s)
-                            30, // stay (1.5s)
-                            10  // fadeOut (0.5s)
-                    );
+                    player.showTitle(title);
                 }
             }
         }
@@ -1016,25 +999,24 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
         }
     }
 
-    private ChatColor parseColor(String color){
+    private NamedTextColor parseColor(String color){
         return switch (color.toLowerCase()) {
-            case "black" -> ChatColor.BLACK;
-            case "dark_blue" -> ChatColor.DARK_BLUE;
-            case "dark_green" -> ChatColor.DARK_GREEN;
-            case "dark_aqua", "dark_cyan" -> ChatColor.DARK_AQUA;
-            case "dark_red" -> ChatColor.DARK_RED;
-            case "dark_purple", "purple" -> ChatColor.DARK_PURPLE;
-            case "gold", "orange" -> ChatColor.GOLD;
-            case "gray", "grey" -> ChatColor.GRAY;
-            case "dark_gray", "dark_grey" -> ChatColor.DARK_GRAY;
-            case "blue" -> ChatColor.BLUE;
-            case "green" -> ChatColor.GREEN;
-            case "aqua", "cyan" -> ChatColor.AQUA;
-            case "red" -> ChatColor.RED;
-            case "light_purple", "pink" -> ChatColor.LIGHT_PURPLE;
-            case "yellow" -> ChatColor.YELLOW;
-            case "white" -> ChatColor.WHITE;
-            default -> ChatColor.WHITE;
+            case "black" -> NamedTextColor.BLACK;
+            case "dark_blue" -> NamedTextColor.DARK_BLUE;
+            case "dark_green" -> NamedTextColor.DARK_GREEN;
+            case "dark_aqua", "dark_cyan" -> NamedTextColor.DARK_AQUA;
+            case "dark_red" -> NamedTextColor.DARK_RED;
+            case "dark_purple", "purple" -> NamedTextColor.DARK_PURPLE;
+            case "gold", "orange" -> NamedTextColor.GOLD;
+            case "gray", "grey" -> NamedTextColor.GRAY;
+            case "dark_gray", "dark_grey" -> NamedTextColor.DARK_GRAY;
+            case "blue" -> NamedTextColor.BLUE;
+            case "green" -> NamedTextColor.GREEN;
+            case "aqua", "cyan" -> NamedTextColor.AQUA;
+            case "red" -> NamedTextColor.RED;
+            case "light_purple", "pink" -> NamedTextColor.LIGHT_PURPLE;
+            case "yellow" -> NamedTextColor.YELLOW;
+            default -> NamedTextColor.WHITE;
         };
     }
 

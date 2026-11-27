@@ -18,6 +18,7 @@ public final class BingoPatataPlugin extends JavaPlugin {
         BingoItemsConfig.loadOrGenerate(this);
         BingoCard.initialize();
         BingoFontGenerator.generate(this);
+        BingoSprites.load(this);
         MessageManager.loadMessages();
 
         // Cargar equipos guardados

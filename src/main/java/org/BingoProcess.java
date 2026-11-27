@@ -1,7 +1,9 @@
 package org;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -44,7 +46,8 @@ public class BingoProcess {
         for (UUID uuid : team.getPlayers()) {
             Player tp = Bukkit.getPlayer(uuid);
             if (tp != null && tp.isOnline())
-                tp.sendMessage(ChatColor.GREEN + "Al equipo se le ha quitado: " + ChatColor.WHITE + BingoItemText.formatName(item));
+                tp.sendMessage(Component.text("Al equipo se le ha quitado: ", NamedTextColor.GREEN)
+                        .append(Component.text(BingoItemText.formatName(item), NamedTextColor.WHITE)));
         }
     }
 
@@ -129,9 +132,9 @@ public class BingoProcess {
             if (BingoConfig.isSpeedrunMode() && "line".equalsIgnoreCase(BingoConfig.getSpeedrunGoal())) {
                 Bukkit.getScheduler().runTaskLater(BingoPatataPlugin.getInstance(), () -> {
                     BingoTimer.stopTimer();
-                    Bukkit.broadcastMessage(ChatColor.GOLD + "" + ChatColor.BOLD + "¡SPEEDRUN COMPLETADO!");
-                    Bukkit.broadcastMessage(ChatColor.YELLOW + "Equipo " + team.getColoredName() + ChatColor.YELLOW + " completó una línea!");
-                    Bukkit.broadcastMessage(ChatColor.GRAY + "Tiempo final: " + ChatColor.WHITE + BingoTimer.getActualTimeFormatted());
+                    Bukkit.broadcast(Component.text("¡SPEEDRUN COMPLETADO!", NamedTextColor.GOLD).decorate(TextDecoration.BOLD));
+                    Bukkit.broadcast(Component.text("Equipo ", NamedTextColor.YELLOW).append(team.getColoredName()).append(Component.text(" completó una línea!", NamedTextColor.YELLOW)));
+                    Bukkit.broadcast(Component.text("Tiempo final: ", NamedTextColor.GRAY).append(Component.text(BingoTimer.getActualTimeFormatted(), NamedTextColor.WHITE)));
                     for (Player p : Bukkit.getOnlinePlayers())
                         p.setScoreboard(Bukkit.getScoreboardManager().getMainScoreboard());
                 }, 100L);
@@ -159,12 +162,12 @@ public class BingoProcess {
                 Bukkit.getScheduler().runTaskLater(BingoPatataPlugin.getInstance(), () -> {
                     BingoTimer.stopTimer();
                     if (BingoConfig.isSpeedrunMode()) {
-                        Bukkit.broadcastMessage(ChatColor.GOLD + "" + ChatColor.BOLD + "¡SPEEDRUN COMPLETADO!");
-                        Bukkit.broadcastMessage(ChatColor.YELLOW + "Equipo " + team.getColoredName() + ChatColor.YELLOW + " completó el bingo completo!");
-                        Bukkit.broadcastMessage(ChatColor.GRAY + "Tiempo final: " + ChatColor.WHITE + BingoTimer.getActualTimeFormatted());
+                        Bukkit.broadcast(Component.text("¡SPEEDRUN COMPLETADO!", NamedTextColor.GOLD).decorate(TextDecoration.BOLD));
+                        Bukkit.broadcast(Component.text("Equipo ", NamedTextColor.YELLOW).append(team.getColoredName()).append(Component.text(" completó el bingo completo!", NamedTextColor.YELLOW)));
+                        Bukkit.broadcast(Component.text("Tiempo final: ", NamedTextColor.GRAY).append(Component.text(BingoTimer.getActualTimeFormatted(), NamedTextColor.WHITE)));
                     } else {
                         for (Player p : Bukkit.getOnlinePlayers())
-                            p.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + "¡PARTIDA TERMINADA!");
+                            p.sendMessage(Component.text("¡PARTIDA TERMINADA!", NamedTextColor.GOLD).decorate(TextDecoration.BOLD));
                     }
                     for (Player p : Bukkit.getOnlinePlayers())
                         p.setScoreboard(Bukkit.getScoreboardManager().getMainScoreboard());

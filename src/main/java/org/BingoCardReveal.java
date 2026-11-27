@@ -93,12 +93,12 @@ public class BingoCardReveal {
     }
 
     private static void showItemReveal(List<Player> players, BingoItem item, int index, int total) {
-        String sprite = String.valueOf(item.getChar());
+        Component sprite = BingoItemText.sprite(item, false);
         String name   = BingoItemText.formatName(item);
         float pitch = 0.7f + (index / (float) total) * 0.8f;
 
         Title reveal = Title.title(
-                Component.text(sprite),
+                sprite,
                 Component.text(name).color(NamedTextColor.YELLOW),
                 Title.Times.times(Duration.ofMillis(50), Duration.ofMillis(550), Duration.ofMillis(100))
         );

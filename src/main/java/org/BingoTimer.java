@@ -1,28 +1,28 @@
 package org;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
 
-import java.security.PublicKey;
+import java.time.Duration;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 public class BingoTimer {
 
     private static BukkitRunnable timerTask;
-    private static int timeLeftInSeconds; // Modo normal: tiempo restante
-    private static int timeElapsedSeconds; // Modo speedrun: tiempo transcurrido
+    private static int timeLeftInSeconds;
+    private static int timeElapsedSeconds;
     private static boolean isRunning = false;
     private static boolean isPaused = false;
 
     private static final int TOTAL_time = 3 * 60 * 60;
 
-    // Tiempos para anuncios (en segundos)
     private static final int TIME_2_HOURS_30_MIN = 9000;
     private static final int TIME_2_HOURS = 7200;
     private static final int TIME_1_HOUR_30_MIN = 5400;
@@ -39,9 +39,9 @@ public class BingoTimer {
         }
 
         if(BingoConfig.isSpeedrunMode()) {
-            timeElapsedSeconds = 0; // Modo speedrun: empezar en 0
+            timeElapsedSeconds = 0;
         } else {
-            timeLeftInSeconds = TOTAL_time; // Modo normal: empezar en tiempo total
+            timeLeftInSeconds = TOTAL_time;
         }
         setupTimer();
     }
@@ -63,31 +63,23 @@ public class BingoTimer {
         timerTask = new BukkitRunnable() {
             @Override
             public void run() {
-                //Si está en pausa, solo mostrar tiempo sin decrementar
                 if(isPaused){
                     showTimeToAllPlayers();
                     return;
                 }
 
                 if(BingoConfig.isSpeedrunMode()) {
-                    // MODO SPEEDRUN: Tiempo ascendente sin límite
                     showTimeToAllPlayers();
-                    timeElapsedSeconds++; // Incrementar tiempo
+                    timeElapsedSeconds++;
                 } else {
-                    // MODO NORMAL: Tiempo descendente con límite
-                    //Si el tiempo se acabó
                     if(timeLeftInSeconds <= 0){
                         endGame();
                         this.cancel();
                         return;
                     }
 
-                    //Mostrar tiempo a los jugadores
                     showTimeToAllPlayers();
-
                     checkTimeAnnouncements();
-
-                    //Restar 1 segundo
                     timeLeftInSeconds--;
                 }
             }
@@ -98,92 +90,66 @@ public class BingoTimer {
 
     private static void checkTimeAnnouncements() {
 
-        // ===== ANUNCIO: 2 HORAS Y 30 MINUTOS =====
         if (timeLeftInSeconds == TIME_2_HOURS_30_MIN && !announcedTimes.contains(TIME_2_HOURS_30_MIN)) {
-            announceTimeRemaining("2 horas y 30 minutos", ChatColor.YELLOW);
+            announceTimeRemaining("2 horas y 30 minutos", NamedTextColor.YELLOW);
             announcedTimes.add(TIME_2_HOURS_30_MIN);
         }
-
-        // ===== ANUNCIO: 2 HORAS =====
         else if (timeLeftInSeconds == TIME_2_HOURS && !announcedTimes.contains(TIME_2_HOURS)) {
-            announceTimeRemaining("2 horas", ChatColor.YELLOW);
+            announceTimeRemaining("2 horas", NamedTextColor.YELLOW);
             announcedTimes.add(TIME_2_HOURS);
         }
-
-        // ===== ANUNCIO ESPECIAL: 1 HORA Y 30 MINUTOS (MITAD DEL TIEMPO) =====
         else if (timeLeftInSeconds == TIME_1_HOUR_30_MIN && !announcedTimes.contains(TIME_1_HOUR_30_MIN)) {
-            announceTimeRemaining("1 hora y 30 minutos", ChatColor.GOLD); // true = anuncio especial de mitad
+            announceTimeRemaining("1 hora y 30 minutos", NamedTextColor.GOLD);
             announcedTimes.add(TIME_1_HOUR_30_MIN);
         }
-
-        // ===== ANUNCIO: 1 HORA =====
         else if (timeLeftInSeconds == TIME_1_HOUR && !announcedTimes.contains(TIME_1_HOUR)) {
-            announceTimeRemaining("1 hora", ChatColor.GOLD);
+            announceTimeRemaining("1 hora", NamedTextColor.GOLD);
             announcedTimes.add(TIME_1_HOUR);
         }
-
-        // ===== ANUNCIO: 30 MINUTOS =====
         else if (timeLeftInSeconds == TIME_30_MIN && !announcedTimes.contains(TIME_30_MIN)) {
-            announceTimeRemaining("30 minutos", ChatColor.RED);
+            announceTimeRemaining("30 minutos", NamedTextColor.RED);
             announcedTimes.add(TIME_30_MIN);
         }
-
-        // ===== ANUNCIO: 15 MINUTOS (1 CUARTO DE HORA) =====
         else if (timeLeftInSeconds == TIME_15_MIN && !announcedTimes.contains(TIME_15_MIN)) {
-            announceTimeRemaining("15 minutos", ChatColor.RED);
+            announceTimeRemaining("15 minutos", NamedTextColor.RED);
             announcedTimes.add(TIME_15_MIN);
         }
-
-        // ===== ANUNCIO: 5 MINUTOS =====
         else if (timeLeftInSeconds == TIME_5_MIN && !announcedTimes.contains(TIME_5_MIN)) {
-            announceTimeRemaining("5 minutos", ChatColor.DARK_RED);
+            announceTimeRemaining("5 minutos", NamedTextColor.DARK_RED);
             announcedTimes.add(TIME_5_MIN);
         }
-
-        // ===== CUENTA ATRÁS FINAL: 5, 4, 3, 2, 1 SEGUNDOS =====
         else if (timeLeftInSeconds <= 5 && timeLeftInSeconds >= 1) {
             announceCountdown(timeLeftInSeconds);
-            // No se agrega a announcedTimes porque queremos que se ejecute cada segundo
         }
     }
 
-    private static void announceTimeRemaining(String timeString, ChatColor color) {
+    private static void announceTimeRemaining(String timeString, NamedTextColor color) {
+        Bukkit.broadcast(Component.empty());
+        Bukkit.broadcast(Component.text("═══════════════════════════", color));
+        Bukkit.broadcast(Component.text("TIEMPO RESTANTE: " + timeString.toUpperCase(), color));
+        Bukkit.broadcast(Component.text("═══════════════════════════", color));
+        Bukkit.broadcast(Component.empty());
 
-        // Anuncio en el chat
-        Bukkit.broadcastMessage("");
-        Bukkit.broadcastMessage(color + "═══════════════════════════");
-        Bukkit.broadcastMessage(color + "TIEMPO RESTANTE: " + timeString.toUpperCase());
-        Bukkit.broadcastMessage(color + "═══════════════════════════");
-        Bukkit.broadcastMessage("");
-
-        // Sonido y título para todos los jugadores
         for (Player player : Bukkit.getOnlinePlayers()) {
-
-            // Sonido de campana
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 1.0f, 1.0f);
         }
     }
 
     private static void announceCountdown(int seconds) {
-        ChatColor color = seconds <= 3 ? ChatColor.DARK_RED : ChatColor.RED;
+        NamedTextColor color = seconds <= 3 ? NamedTextColor.DARK_RED : NamedTextColor.RED;
 
-        // Anuncio en el chat
-        Bukkit.broadcastMessage(color + "" + ChatColor.BOLD + "⏰ " + seconds + " SEGUNDOS RESTANTES");
+        Bukkit.broadcast(Component.text("⏰ " + seconds + " SEGUNDOS RESTANTES", color).decorate(TextDecoration.BOLD));
 
-        // Título y sonido para todos los jugadores
+        Title title = Title.title(
+                Component.text(String.valueOf(seconds), color).decorate(TextDecoration.BOLD),
+                Component.space(),
+                Title.Times.times(Duration.ofMillis(250), Duration.ofMillis(750), Duration.ofMillis(250))
+        );
+
         for (Player player : Bukkit.getOnlinePlayers()) {
-            // Título dramático con el número grande
-            player.sendTitle(
-                    color + "" + ChatColor.BOLD + String.valueOf(seconds),
-                    " ",
-                    5,   // fadeIn (0.25 segundos)
-                    15,  // stay (0.75 segundos)
-                    5    // fadeOut (0.25 segundos)
-            );
-
-            // Sonido más intenso para cuenta atrás
+            player.showTitle(title);
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1.0f,
-                    seconds <= 3 ? 2.0f : 1.5f); // Tono más agudo para 3,2,1
+                    seconds <= 3 ? 2.0f : 1.5f);
         }
     }
 
@@ -200,7 +166,7 @@ public class BingoTimer {
             return;
         }
         isPaused = true;
-        Bukkit.broadcastMessage(ChatColor.YELLOW + "" + ChatColor.BOLD + "⏸ PARTIDA EN PAUSA");
+        Bukkit.broadcast(Component.text("⏸ PARTIDA EN PAUSA", NamedTextColor.YELLOW).decorate(TextDecoration.BOLD));
     }
 
     public static void unpauseTimer(){
@@ -208,7 +174,7 @@ public class BingoTimer {
             return;
         }
         isPaused = false;
-        Bukkit.broadcastMessage(ChatColor.GREEN + "" + ChatColor.BOLD + "▶ PARTIDA REANUDADA");
+        Bukkit.broadcast(Component.text("▶ PARTIDA REANUDADA", NamedTextColor.GREEN).decorate(TextDecoration.BOLD));
     }
 
     public static boolean isPaused(){
@@ -216,27 +182,30 @@ public class BingoTimer {
     }
 
     private static void showTimeToAllPlayers(){
-        String timeDisplay;
+        Component actionBar;
 
         if(BingoConfig.isSpeedrunMode()) {
-            // Modo speedrun: mostrar tiempo ascendente
             if(isPaused){
-                timeDisplay = ChatColor.YELLOW + "⏸ PAUSADO " + ChatColor.GRAY + "| " +
-                             ChatColor.GOLD + "⏱ SPEEDRUN: " + ChatColor.WHITE + formatTime(timeElapsedSeconds);
+                actionBar = Component.text("⏸ PAUSADO ", NamedTextColor.YELLOW)
+                        .append(Component.text("| ", NamedTextColor.GRAY))
+                        .append(Component.text("⏱ SPEEDRUN: ", NamedTextColor.GOLD))
+                        .append(Component.text(formatTime(timeElapsedSeconds), NamedTextColor.WHITE));
             } else {
-                timeDisplay = ChatColor.GOLD + "⏱ SPEEDRUN: " + ChatColor.WHITE + formatTime(timeElapsedSeconds);
+                actionBar = Component.text("⏱ SPEEDRUN: ", NamedTextColor.GOLD)
+                        .append(Component.text(formatTime(timeElapsedSeconds), NamedTextColor.WHITE));
             }
         } else {
-            // Modo normal: mostrar tiempo descendente
             if(isPaused){
-                timeDisplay = ChatColor.YELLOW + "⏸ PAUSADO " + ChatColor.GRAY + "| " + ChatColor.WHITE + formatTime(timeLeftInSeconds);
+                actionBar = Component.text("⏸ PAUSADO ", NamedTextColor.YELLOW)
+                        .append(Component.text("| ", NamedTextColor.GRAY))
+                        .append(Component.text(formatTime(timeLeftInSeconds), NamedTextColor.WHITE));
             } else {
-                timeDisplay = formatTime(timeLeftInSeconds);
+                actionBar = Component.text(formatTime(timeLeftInSeconds));
             }
         }
 
         for(Player player : Bukkit.getOnlinePlayers()){
-            player.sendActionBar(timeDisplay);
+            player.sendActionBar(actionBar);
         }
     }
 
@@ -250,7 +219,6 @@ public class BingoTimer {
 
     private static void endGame(){
         isRunning = false;
-
         BingoCommands.endGame();
     }
 
@@ -273,5 +241,4 @@ public class BingoTimer {
     public static int getElapsedSeconds(){
         return timeElapsedSeconds;
     }
-
 }

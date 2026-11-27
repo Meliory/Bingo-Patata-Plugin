@@ -50,14 +50,16 @@ public class BingoItemText {
     }
 
     public static Component charWithHover(BingoItem item, boolean done) {
+        ItemStack stack = item.isPotion() ? item.toItemStack() : new ItemStack(item.getMaterial());
+        return sprite(item, done).hoverEvent(stack.asHoverEvent());
+    }
+
+    /** Icono del ítem: glifo del resource pack o sprite vanilla según use_resource_pack. */
+    public static Component sprite(BingoItem item, boolean done) {
+        if (!BingoConfig.isUseResourcePack()) return BingoSprites.of(item, done);
         String text = String.valueOf(item.getChar());
         if (done) text += BingoItemsConfig.NEGATIVE_SPACER + String.valueOf(BingoItemsConfig.DONE_OVERLAY);
-        if (item.isPotion()) {
-            return Component.text(text)
-                    .hoverEvent(item.toItemStack().asHoverEvent());
-        }
-        return Component.text(text)
-                .hoverEvent(new ItemStack(item.getMaterial()).asHoverEvent());
+        return Component.text(text);
     }
 
     public static String formatName(BingoItem item) {

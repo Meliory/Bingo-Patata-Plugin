@@ -50,3 +50,5 @@ gradle-app.setting
 .gradletasknamecache
 
 **/build/
+# Caché del renderer de iconos (incluye el jar del cliente de Mojang: no subir)
+tools/icon-renderer/cache/

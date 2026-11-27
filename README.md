@@ -164,6 +164,32 @@ Para lanzar un servidor de prueba directamente:
 
 ---
 
+## Iconos de la carta (resource pack o sin él)
+
+`use_resource_pack` en `config.yml` elige cómo se dibujan los ítems:
+
+- `true` (por defecto): glifos 3D del resource pack (`resourcepack/`). Los jugadores tienen que tenerlo.
+- `false`: sprites vanilla 8×8 con el componente de texto `object`. No hace falta resource pack. Se ven planos y el tamaño no se puede cambiar.
+
+Al actualizar de versión, dos herramientas regeneran lo necesario a partir del juego:
+
+**Iconos 3D del resource pack**: renderiza los iconos de inventario con [asset-renderer](https://github.com/minecraft-library/asset-renderer). Necesita el JDK 21, y la primera vez descarga el jar del cliente desde Mojang a `tools/icon-renderer/cache/`.
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
+.\gradlew.bat -p tools/icon-renderer run "--args=26.3 ../../resourcepack/assets/minecraft/textures/font 32"
+```
+
+Por defecto solo crea los PNG que faltan. Para rehacer alguno, añade `--overwrite` y los ids (por ejemplo `--overwrite sulfur cinnabar`). Ahora mismo renderiza mal los carteles, las camas, la campana y las estanterías, así que conserva las versiones a mano de esos.
+
+**Sprites vanilla** (modo `use_resource_pack: false`): lee el jar del cliente y genera `sprites.yml`.
+
+```powershell
+python tools/generate_sprites.py "$env:APPDATA/.minecraft/versions/26.3/26.3.jar" src/main/resources/sprites.yml
+```
+
+---
+
 ## Estructura del proyecto
 
 ```

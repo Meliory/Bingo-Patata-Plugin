@@ -12,6 +12,9 @@ public class BingoConfig {
     private static String vanillaNether;
     private static String vanillaEnd;
 
+    // ==================== VISUALIZACIÓN ====================
+    private static boolean useResourcePack;
+
     // ==================== TIMER ====================
     private static int timerDuration;
 
@@ -47,6 +50,8 @@ public class BingoConfig {
         vanillaOverworld = config.getString("vanilla_worlds.overworld", "world");
         vanillaNether = config.getString("vanilla_worlds.nether", "world_nether");
         vanillaEnd = config.getString("vanilla_worlds.end", "world_the_end");
+
+        useResourcePack = config.getBoolean("use_resource_pack", true);
 
         // Timer
         timerDuration = config.getInt("timer_duration", 10800);
@@ -149,5 +154,9 @@ public class BingoConfig {
 
     public static String getSpeedrunGoal() {
         return speedrunGoal;
+    }
+
+    public static boolean isUseResourcePack() {
+        return useResourcePack;
     }
 }

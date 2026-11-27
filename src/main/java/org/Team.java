@@ -1,6 +1,7 @@
 package org;
 
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,10 +11,10 @@ public class Team {
 
     private int id;
     private String name;
-    private ChatColor color;
+    private NamedTextColor color;
     private List<UUID> players;
 
-    public Team(int id, String name, ChatColor color) {
+    public Team(int id, String name, NamedTextColor color) {
         this.id = id;
         this.name = name;
         this.color = color;
@@ -22,7 +23,7 @@ public class Team {
 
     public int getID() {return id;}
     public String getName() { return name;}
-    public ChatColor getColor() { return color;}
+    public NamedTextColor getColor() { return color;}
     public List<UUID> getPlayers() { return players;}
 
     public void AddPlayer(UUID uuid){
@@ -39,42 +40,19 @@ public class Team {
         return players.contains(uuid);
     }
 
-    public String getColoredName(){
-        return color + name + ChatColor.RESET;
+    public Component getColoredName(){
+        return Component.text(name, color);
     }
 
-    /**
-     * Obtiene el color como string para MiniMessage
-     */
     public String getColorTag() {
-        return switch (color) {
-            case BLACK -> "black";
-            case DARK_BLUE -> "dark_blue";
-            case DARK_GREEN -> "dark_green";
-            case DARK_AQUA -> "dark_aqua";
-            case DARK_RED -> "dark_red";
-            case DARK_PURPLE -> "dark_purple";
-            case GOLD -> "gold";
-            case GRAY -> "gray";
-            case DARK_GRAY -> "dark_gray";
-            case BLUE -> "blue";
-            case GREEN -> "green";
-            case AQUA -> "aqua";
-            case RED -> "red";
-            case LIGHT_PURPLE -> "light_purple";
-            case YELLOW -> "yellow";
-            case WHITE -> "white";
-            default -> "white";
-        };
+        return NamedTextColor.NAMES.key(color);
     }
 
     public void changeTeamName(String newTeamName){
-        this.name =  newTeamName;
+        this.name = newTeamName;
     }
 
-    public void changeTeamColor(ChatColor color){
+    public void changeTeamColor(NamedTextColor color){
         this.color = color;
     }
-
-
 }

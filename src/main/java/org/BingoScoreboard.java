@@ -4,10 +4,10 @@ import io.papermc.paper.scoreboard.numbers.NumberFormat;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.*;
+import org.bukkit.scoreboard.Criteria;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -62,7 +62,7 @@ public class BingoScoreboard {
             }
         }
 
-        Bukkit.broadcastMessage("Cartas de bingo mostradas a " + playersShown + " jugadores");
+        Bukkit.broadcast(Component.text("Cartas de bingo mostradas a " + playersShown + " jugadores"));
     }
 
     public static void hideAllTeamCards() {
@@ -78,7 +78,7 @@ public class BingoScoreboard {
             }
         }
 
-        Bukkit.broadcastMessage("Cartas de bingo ocultadas a " + playersHidden + " jugadores");
+        Bukkit.broadcast(Component.text("Cartas de bingo ocultadas a " + playersHidden + " jugadores"));
     }
 
     public static void hideBingoCard(Player player) {
@@ -102,7 +102,7 @@ public class BingoScoreboard {
 
         // Obtener título desde config usando MiniMessage
         Component title = MessageManager.get("scoreboard.title");
-        Objective objective = scoreboard.registerNewObjective("bingo", "dummy", title);
+        Objective objective = scoreboard.registerNewObjective("bingo", Criteria.DUMMY, title);
         objective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
         // QUITAR NÚMEROS ROJOS - Múltiples métodos para máxima compatibilidad
@@ -179,7 +179,7 @@ public class BingoScoreboard {
         ScoreboardManager manager = Bukkit.getScoreboardManager();
         Scoreboard scoreboard = manager.getNewScoreboard();
 
-        Objective objective = scoreboard.registerNewObjective("bingo", "dummy", "CARTA BINGO");
+        Objective objective = scoreboard.registerNewObjective("bingo", Criteria.DUMMY, Component.text("CARTA BINGO"));
         objective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
         updateScoreboardContent(objective, team);
@@ -217,7 +217,7 @@ public class BingoScoreboard {
 
             // Recrear el objective
             Component title = MessageManager.get("scoreboard.title");
-            objective = scoreboard.registerNewObjective("bingo", "dummy", title);
+            objective = scoreboard.registerNewObjective("bingo", Criteria.DUMMY, title);
             objective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
             // QUITAR NÚMEROS ROJOS
@@ -247,40 +247,51 @@ public class BingoScoreboard {
         objective.getScore(teamLine).setScore(score--);
 
         // Líneas separadoras invisibles usando códigos de color únicos (invisibles pero únicos)
-        objective.getScore(ChatColor.RESET + "").setScore(score--);
-        objective.getScore(ChatColor.RESET + " ").setScore(score--);
+        objective.getScore("§r").setScore(score--);
+        objective.getScore("§r ").setScore(score--);
 
         //Filas de items con doble espaciado
-        String reset = ChatColor.RESET.toString();
+        String reset = "§r";
+        boolean useRP = BingoConfig.isUseResourcePack();
         for(int i = 0; i <= 4; i++){
             StringBuilder itemLine = new StringBuilder();
             // Prefijo único por fila para evitar conflictos en el scoreboard durante el reveal
             itemLine.append(reset.repeat(i + 2));
+            Component row = Component.empty();
 
             for(int j = 1; j <= 5; j++) {
                 int idx = j + (5 * i) - 1; // posición 0-24 en la carta
                 if (idx < revealIndex) {
                     BingoItem item = bingoItems.get(idx);
-                    itemLine.append(item.getChar());
-                    if (teamItems.contains(item)) {
-                        itemLine.append(BingoItemsConfig.NEGATIVE_SPACER);
-                        itemLine.append(BingoItemsConfig.DONE_OVERLAY);
+                    boolean done = teamItems.contains(item);
+                    if (useRP) {
+                        itemLine.append(item.getChar());
+                        if (done) {
+                            itemLine.append(BingoItemsConfig.NEGATIVE_SPACER);
+                            itemLine.append(BingoItemsConfig.DONE_OVERLAY);
+                        }
+                    } else {
+                        row = row.append(BingoItemText.sprite(item, done));
                     }
                 }
                 itemLine.append(" ");
+                row = row.append(Component.text(" "));
             }
 
-            objective.getScore(itemLine.toString()).setScore(score--);
+            Score rowScore = objective.getScore(itemLine.toString());
+            rowScore.setScore(score--);
+            // Los sprites "object" no caben en un String legacy: van como nombre del score
+            if (!useRP) rowScore.customName(row);
 
-            // Espaciado
-            if(i < 4) {
+            // Espaciado (los glifos del RP ocupan dos líneas; los sprites vanilla, una)
+            if(useRP && i < 4) {
                 String spacer1 = "§" + (i * 2) + "§r";
                 objective.getScore(spacer1).setScore(score--);
             }
         }
 
         // Línea separadora invisible
-        objective.getScore(ChatColor.RESET + "  ").setScore(score--);
+        objective.getScore("§r  ").setScore(score--);
 
         // Progreso - Usar mensajes decorados del config
         var itemsPlaceholders = MessageManager.builder()
@@ -348,7 +359,7 @@ public class BingoScoreboard {
         Scoreboard scoreboard = manager.getNewScoreboard();
 
         Component title = MessageManager.get("scoreboard.title");
-        Objective objective = scoreboard.registerNewObjective("bingo", "dummy", title);
+        Objective objective = scoreboard.registerNewObjective("bingo", Criteria.DUMMY, title);
         objective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
         try {

@@ -1,7 +1,7 @@
 package org;
 
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -16,7 +16,7 @@ public class TeamManager {
 
     private static final List<Team> teams = new ArrayList<>();
 
-    public static Team createTeam(String name, ChatColor color){
+    public static Team createTeam(String name, NamedTextColor color){
         if(getTeamByName(name) != null){
             return null;
         }
@@ -130,7 +130,7 @@ public class TeamManager {
         }
     }
 
-    public static void changeTeamColor(String teamName, ChatColor color){
+    public static void changeTeamColor(String teamName, NamedTextColor color){
         Team team = getTeamByName(teamName);
         if(team != null){
             team.changeTeamColor(color);
@@ -168,13 +168,11 @@ public class TeamManager {
 
         for (String teamName : config.getConfigurationSection("teams").getKeys(false)) {
             String path = "teams." + teamName;
-            String colorStr = config.getString(path + ".color", "WHITE");
-            ChatColor color = parseColorFromString(colorStr);
+            String colorStr = config.getString(path + ".color", "white");
+            NamedTextColor color = parseColorFromString(colorStr);
 
-            // Crear equipo sin jugadores
             Team team = createTeam(teamName, color);
 
-            // Cargar jugadores si existen
             List<String> playerUUIDs = config.getStringList(path + ".players");
             if (team != null && playerUUIDs != null) {
                 for (String uuidStr : playerUUIDs) {
@@ -197,7 +195,7 @@ public class TeamManager {
 
         for (Team team : teams) {
             String path = "teams." + team.getName();
-            config.set(path + ".color", team.getColor().name());
+            config.set(path + ".color", NamedTextColor.NAMES.key(team.getColor()));
 
             List<String> playerUUIDs = new ArrayList<>();
             for (UUID uuid : team.getPlayers()) {
@@ -213,11 +211,8 @@ public class TeamManager {
         }
     }
 
-    private static ChatColor parseColorFromString(String colorStr) {
-        try {
-            return ChatColor.valueOf(colorStr.toUpperCase());
-        } catch (IllegalArgumentException e) {
-            return ChatColor.WHITE;
-        }
+    private static NamedTextColor parseColorFromString(String colorStr) {
+        NamedTextColor color = NamedTextColor.NAMES.value(colorStr.toLowerCase());
+        return color != null ? color : NamedTextColor.WHITE;
     }
 }

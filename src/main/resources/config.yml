@@ -15,6 +15,14 @@ vanilla_worlds:
   nether: "world_nether"
   end: "world_the_end"
 
+# ==================== VISUALIZACIÓN ====================
+
+# Cómo se dibujan los ítems de la carta (sidebar, chat y títulos)
+# - false: sprites vanilla con el componente de texto "object" (NO hace falta resource pack).
+#          Las texturas salen de sprites.yml (se genera con tools/generate_sprites.py).
+# - true:  glifos del resource pack (vista isométrica 16x16, hay que instalar el RP)
+use_resource_pack: true
+
 # ==================== TIMER ====================
 
 # Duración del timer en segundos (por defecto: 3 horas = 10800 segundos)
