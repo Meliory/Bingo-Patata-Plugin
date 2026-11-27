@@ -14,6 +14,7 @@ public class BingoConfig {
 
     // ==================== VISUALIZACIÓN ====================
     private static boolean useResourcePack;
+    private static boolean showItemsBeforeStart;
 
     // ==================== TIMER ====================
     private static int timerDuration;
@@ -30,7 +31,6 @@ public class BingoConfig {
 
     // ==================== OPTIMIZACIONES ====================
     private static long worldUnloadDelay;
-    private static int autoSaveInterval;
 
     // ==================== GAMERULES ====================
     private static boolean showAdvancementMessages;
@@ -52,6 +52,7 @@ public class BingoConfig {
         vanillaEnd = config.getString("vanilla_worlds.end", "world_the_end");
 
         useResourcePack = config.getBoolean("use_resource_pack", true);
+        showItemsBeforeStart = config.getBoolean("show_items_before_start", false);
 
         // Timer
         timerDuration = config.getInt("timer_duration", 10800);
@@ -68,7 +69,6 @@ public class BingoConfig {
 
         // Optimizaciones
         worldUnloadDelay = config.getLong("world_unload_delay", 300000L);
-        autoSaveInterval = config.getInt("auto_save_interval", 6000);
 
         // GameRules
         showAdvancementMessages = config.getBoolean("gamerules.show_advancement_messages", false);
@@ -116,10 +116,6 @@ public class BingoConfig {
         return worldUnloadDelay;
     }
 
-    public static int getAutoSaveInterval() {
-        return autoSaveInterval;
-    }
-
     public static boolean isShowAdvancementMessages() {
         return showAdvancementMessages;
     }
@@ -158,5 +154,9 @@ public class BingoConfig {
 
     public static boolean isUseResourcePack() {
         return useResourcePack;
+    }
+
+    public static boolean isShowItemsBeforeStart() {
+        return showItemsBeforeStart;
     }
 }

@@ -159,6 +159,27 @@ public class BingoItemsConfig {
         else loadOrGenerate(plugin);
     }
 
+    /** Permite o prohíbe ítems desde el editor y guarda items.yml. */
+    public static void setEnabled(Collection<BingoItem> items, boolean enabled) {
+        for (BingoItem item : items) {
+            enabledItems.remove(item);
+            disabledItems.remove(item);
+            (enabled ? enabledItems : disabledItems).add(item);
+        }
+        enabledItems.sort(Comparator.comparing(BingoItem::toKey));
+        disabledItems.sort(Comparator.comparing(BingoItem::toKey));
+
+        FileConfiguration config = new YamlConfiguration();
+        config.set("enabled", enabledItems.stream().map(BingoItem::toKey).collect(Collectors.toList()));
+        config.set("disabled", disabledItems.stream().map(BingoItem::toKey).collect(Collectors.toList()));
+        try {
+            config.save(new File(BingoPatataPlugin.getInstance().getDataFolder(), "items.yml"));
+        } catch (IOException e) {
+            BingoPatataPlugin.getInstance().getLogger().severe("[BingoItemsConfig] Error al guardar items.yml: " + e.getMessage());
+        }
+        BingoCard.refreshPool();
+    }
+
     public static List<BingoItem> getEnabledItems()  { return Collections.unmodifiableList(enabledItems); }
     public static List<BingoItem> getDisabledItems() { return Collections.unmodifiableList(disabledItems); }
 

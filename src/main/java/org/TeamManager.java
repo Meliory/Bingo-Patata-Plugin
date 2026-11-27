@@ -15,17 +15,22 @@ import java.util.UUID;
 public class TeamManager {
 
     private static final List<Team> teams = new ArrayList<>();
+    // Siguiente ID libre. Los IDs no se reutilizan: cada uno corresponde a los mundos de un equipo.
+    private static int nextId = 0;
 
     public static Team createTeam(String name, NamedTextColor color){
-        if(getTeamByName(name) != null){
+        Team team = addTeam(name, color, nextId);
+        if (team != null) saveTeams();
+        return team;
+    }
+
+    private static Team addTeam(String name, NamedTextColor color, int id){
+        if(getTeamByName(name) != null || getTeamById(id) != null){
             return null;
         }
-
-        int newID = teams.size();
-
-        Team team = new Team(newID, name, color);
+        Team team = new Team(id, name, color);
         teams.add(team);
-        saveTeams();
+        nextId = Math.max(nextId, id + 1);
         return team;
     }
 
@@ -39,8 +44,10 @@ public class TeamManager {
     }
 
     public static Team getTeamById(int id){
-        if(id >= 0 && id < teams.size()){
-            return teams.get(id);
+        for(Team team : teams){
+            if(team.getID() == id){
+                return team;
+            }
         }
         return null;
     }
@@ -73,6 +80,25 @@ public class TeamManager {
         return true;
     }
 
+    /** Igual que addPlayerToTeam, pero vale para jugadores desconectados (por UUID). */
+    public static boolean addPlayerToTeam(UUID uuid, String teamName){
+        Team team = getTeamByName(teamName);
+        if(team == null){
+            return false;
+        }
+        for(Team t : teams){
+            t.RemovePlayer(uuid);
+        }
+        team.AddPlayer(uuid);
+
+        Player online = Bukkit.getPlayer(uuid);
+        if(online != null){
+            BingoDisplayManager.updatePlayerDisplay(online);
+        }
+        saveTeams();
+        return true;
+    }
+
     public static void removePlayerFromAllTeams(Player player){
         for(Team team : teams){
             team.RemovePlayer(player.getUniqueId());
@@ -98,6 +124,7 @@ public class TeamManager {
 
     public static boolean deleteAllTeams(){
         teams.clear();
+        nextId = 0; // sin equipos se vuelve a empezar: los nuevos reutilizan los mundos team0, team1...
         BingoDisplayManager.updateAllPlayersDisplay();
         saveTeams();
         return true;
@@ -161,6 +188,7 @@ public class TeamManager {
 
         FileConfiguration config = YamlConfiguration.loadConfiguration(file);
         teams.clear();
+        nextId = config.getInt("next_id", 0);
 
         if (!config.contains("teams")) {
             return;
@@ -171,7 +199,10 @@ public class TeamManager {
             String colorStr = config.getString(path + ".color", "white");
             NamedTextColor color = parseColorFromString(colorStr);
 
-            Team team = createTeam(teamName, color);
+            // Sin id guardado (teams.yml antiguo): el siguiente libre, que en orden de archivo es 0, 1, 2...
+            int id = config.getInt(path + ".id", nextId);
+            Team team = addTeam(teamName, color, id);
+            if (team == null) team = addTeam(teamName, color, nextId);
 
             List<String> playerUUIDs = config.getStringList(path + ".players");
             if (team != null && playerUUIDs != null) {
@@ -186,15 +217,18 @@ public class TeamManager {
             }
         }
 
+        saveTeams(); // guarda los ids asignados
         BingoPatataPlugin.getInstance().getLogger().info("[TeamManager] Cargados " + teams.size() + " equipos desde teams.yml");
     }
 
     public static void saveTeams() {
         File file = getTeamsFile();
         FileConfiguration config = new YamlConfiguration();
+        config.set("next_id", nextId);
 
         for (Team team : teams) {
             String path = "teams." + team.getName();
+            config.set(path + ".id", team.getID());
             config.set(path + ".color", NamedTextColor.NAMES.key(team.getColor()));
 
             List<String> playerUUIDs = new ArrayList<>();

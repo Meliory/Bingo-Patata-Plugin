@@ -21,7 +21,8 @@ public class BingoTimer {
     private static boolean isRunning = false;
     private static boolean isPaused = false;
 
-    private static final int TOTAL_time = 3 * 60 * 60;
+    // Duración de la partida actual: se toma de timer_duration (config.yml) al arrancar
+    private static int TOTAL_time = 3 * 60 * 60;
 
     private static final int TIME_2_HOURS_30_MIN = 9000;
     private static final int TIME_2_HOURS = 7200;
@@ -41,6 +42,7 @@ public class BingoTimer {
         if(BingoConfig.isSpeedrunMode()) {
             timeElapsedSeconds = 0;
         } else {
+            TOTAL_time = BingoConfig.getTimerDuration();
             timeLeftInSeconds = TOTAL_time;
         }
         setupTimer();

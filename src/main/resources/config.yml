@@ -23,10 +23,27 @@ vanilla_worlds:
 # - true:  glifos del resource pack (vista isométrica 16x16, hay que instalar el RP)
 use_resource_pack: true
 
+# Enseñar los ítems de la tarjeta en el sidebar antes de empezar la partida
+# - false: no se ve ningún ítem hasta el reveal (por defecto)
+# - true:  se ve la tarjeta entera mientras no haya partida (se oculta al hacer /bingo start)
+show_items_before_start: false
+
 # ==================== TIMER ====================
 
 # Duración del timer en segundos (por defecto: 3 horas = 10800 segundos)
 timer_duration: 10800
+
+# ==================== SECUENCIA DE INICIO ====================
+
+# Lo que pasa tras /bingo start, en orden (también se edita con /bingo menu).
+# Al terminar empieza el timer con un "¡YA!". Pasos:
+#   countdown:<segundos>        cuenta atrás en pantalla
+#   reveal:<slow|normal|fast>   animación que destapa la tarjeta
+#   card_chat                   envía la tarjeta por el chat
+#   wait:<segundos>             pausa
+start_sequence:
+  - "countdown:3"
+  - "reveal:normal"
 
 # ==================== ANUNCIOS ====================
 
@@ -58,9 +75,6 @@ speedrun_goal: "bingo"
 
 # Tiempo de espera antes de descargar mundos inactivos (en milisegundos)
 world_unload_delay: 300000
-
-# Intervalo de guardado automático de mundos (en ticks)
-auto_save_interval: 600000000
 
 # ==================== GAMERULES ====================
 

@@ -12,6 +12,7 @@ import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.Inventory;
@@ -56,7 +57,7 @@ public class BingoListener implements Listener {
         try {
             if (!(event.getWhoClicked() instanceof Player player)) return;
             if (event.getCurrentItem() == null) return;
-            if (event.getInventory().getHolder() instanceof BingoCardEditor) return;
+            if (event.getInventory().getHolder() instanceof BingoGui.Menu) return; // menús del editor
 
             InventoryAction action = event.getAction();
             if (!isPlayerInventory(event.getClickedInventory(), player)) {
@@ -78,47 +79,22 @@ public class BingoListener implements Listener {
         }
     }
 
-    // ---- Editor de tarjeta ----
+    // ---- Menús del editor (BingoGui.Menu) ----
 
     @EventHandler
-    public void onCardEditorClick(InventoryClickEvent event) {
-        if (!(event.getInventory().getHolder() instanceof BingoCardEditor editor)) return;
+    public void onMenuClick(InventoryClickEvent event) {
+        if (!(event.getInventory().getHolder() instanceof BingoGui.Menu menu)) return;
+        event.setCancelled(true); // nada se mueve: los menús solo responden a clics
         if (!(event.getWhoClicked() instanceof Player player)) return;
-
         int rawSlot = event.getRawSlot();
-
-        if (event.getAction() == InventoryAction.MOVE_TO_OTHER_INVENTORY
-                && event.getClickedInventory() != null
-                && event.getClickedInventory().equals(player.getInventory())) {
-            event.setCancelled(true);
-            ItemStack item = event.getCurrentItem();
-            if (item != null && item.getType() != Material.AIR) {
-                int emptySlot = editor.getFirstEmptyBingoSlot();
-                if (emptySlot != -1) {
-                    event.getInventory().setItem(emptySlot, item.clone());
-                    item.setAmount(0);
-                }
-            }
-            return;
-        }
-
-        if (rawSlot < 54 && !BingoCardEditor.isBingoSlot(rawSlot)) {
-            event.setCancelled(true);
+        if (rawSlot >= 0 && rawSlot < event.getInventory().getSize()) {
+            menu.onClick(player, rawSlot, event.getClick());
         }
     }
 
     @EventHandler
-    public void onCardEditorClose(InventoryCloseEvent event) {
-        if (!(event.getInventory().getHolder() instanceof BingoCardEditor editor)) return;
-        if (!(event.getPlayer() instanceof Player player)) return;
-
-        int filled = editor.filledSlots();
-        if (filled == 25) {
-            editor.saveCard();
-            player.sendMessage(Component.text("✔ Tarjeta guardada (" + filled + "/25 items)", NamedTextColor.GREEN));
-        } else {
-            player.sendMessage(Component.text("✖ Tarjeta no guardada: solo hay " + filled + "/25 items", NamedTextColor.RED));
-        }
+    public void onMenuDrag(InventoryDragEvent event) {
+        if (event.getInventory().getHolder() instanceof BingoGui.Menu) event.setCancelled(true);
     }
 
     private boolean isPlayerInventory(Inventory inventory, Player player) {

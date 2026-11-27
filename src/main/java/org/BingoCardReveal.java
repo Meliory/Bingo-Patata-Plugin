@@ -78,6 +78,15 @@ public class BingoCardReveal {
 
     public static boolean isRunning() { return currentTask != null; }
 
+    /** Aborta el reveal sin ejecutar lo que venía después (para /bingo stop). */
+    public static void cancel() {
+        if (currentTask != null) currentTask.cancel();
+        currentTask     = null;
+        pendingComplete = null;
+        revealPlayers   = null;
+        revealCard      = null;
+    }
+
     // ── Fases ────────────────────────────────────────────────────────────────
 
     private static void showIntro(List<Player> players) {
@@ -130,7 +139,7 @@ public class BingoCardReveal {
         }
     }
 
-    private static void showCardInChat(Player player, List<BingoItem> card) {
+    static void showCardInChat(Player player, List<BingoItem> card) {
         Team team = TeamManager.getplayerTeam(player);
         Set<BingoItem> teamItems = team != null ? BingoData.getTeamItems(team) : new HashSet<>();
 

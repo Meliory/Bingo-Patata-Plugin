@@ -253,6 +253,9 @@ public class BingoScoreboard {
         //Filas de items con doble espaciado
         String reset = "§r";
         boolean useRP = BingoConfig.isUseResourcePack();
+        // Sin partida (ni secuencia de inicio en marcha) se puede enseñar la tarjeta entera
+        int visible = BingoConfig.isShowItemsBeforeStart() && !BingoTimer.isRunning() && !BingoStartSequence.isRunning()
+                ? Integer.MAX_VALUE : revealIndex;
         for(int i = 0; i <= 4; i++){
             StringBuilder itemLine = new StringBuilder();
             // Prefijo único por fila para evitar conflictos en el scoreboard durante el reveal
@@ -261,7 +264,7 @@ public class BingoScoreboard {
 
             for(int j = 1; j <= 5; j++) {
                 int idx = j + (5 * i) - 1; // posición 0-24 en la carta
-                if (idx < revealIndex) {
+                if (idx < visible) {
                     BingoItem item = bingoItems.get(idx);
                     boolean done = teamItems.contains(item);
                     if (useRP) {

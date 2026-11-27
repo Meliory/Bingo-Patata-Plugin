@@ -63,6 +63,19 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             return handlePointsCommand(sender, args);
         }
 
+        if(args[0].equalsIgnoreCase("menu")) {
+            if (!(sender instanceof Player player)) {
+                sender.sendMessage("Solo los jugadores pueden usar este comando");
+                return true;
+            }
+            if (!sender.isOp()) {
+                sender.sendMessage(Component.text("No tienes permiso para usar este comando", NamedTextColor.RED));
+                return true;
+            }
+            BingoGameDialogs.openMain(player);
+            return true;
+        }
+
         if(args[0].equalsIgnoreCase("load-worlds")) {
             BingoWorldManager.forceLoadAllTeamWorlds();
             sender.sendMessage(Component.text("Todos los mundos han sido cargados", NamedTextColor.GREEN));
@@ -202,7 +215,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
     }
 
     public boolean handleStartCommand(CommandSender sender, String[] args) {
-        if(BingoTimer.isRunning()){
+        if(BingoTimer.isRunning() || BingoStartSequence.isRunning()){
             sender.sendMessage("Hay una partida ya en marcha");
             return true;
         }
@@ -234,9 +247,22 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
     }
 
     public boolean handleStopCommand(CommandSender sender, String[] args) {
-        if (!BingoTimer.isRunning()) {
+        boolean starting = BingoStartSequence.isRunning();
+        if (!BingoTimer.isRunning() && !starting) {
             sender.sendMessage(Component.text("No hay ninguna partida en curso", NamedTextColor.RED));
             return true;
+        }
+        if (starting) {
+            // Parada a mitad de la secuencia de inicio: quitar los efectos que puso /bingo start
+            BingoStartSequence.cancel();
+            for (Team team : TeamManager.getAllTeams()) {
+                for (UUID uuid : team.getPlayers()) {
+                    Player p = Bukkit.getPlayer(uuid);
+                    if (p == null) continue;
+                    for (org.bukkit.potion.PotionEffect effect : p.getActivePotionEffects()) p.removePotionEffect(effect.getType());
+                    p.clearTitle();
+                }
+            }
         }
 
         BingoTimer.stopTimer();
@@ -708,7 +734,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             sender.sendMessage(Component.text("No se puede editar la tarjeta con una partida en curso", NamedTextColor.RED));
             return true;
         }
-        player.openInventory(new BingoCardEditor().getInventory());
+        new BingoCardMenu().open(player);
         return true;
     }
 
@@ -885,25 +911,15 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
     }
 
     private void startCountdownSequence() {
-        new org.bukkit.scheduler.BukkitRunnable() {
-            int countdown = 3;
-
-            @Override
-            public void run() {
-                if(countdown > 0) {
-                    // Mostrar números de cuenta atrás
-                    showCountdownTitle(String.valueOf(countdown));
-                    countdown--;
-                } else {
-                    // Mostrar "¡YA!" y finalizar secuencia
-                    showCountdownTitle("¡YA!");
-
-                    finishStartSequence();
-
-                    this.cancel(); // Cancelar este runnable
-                }
+        List<Player> allPlayers = new ArrayList<>();
+        for (Team team : TeamManager.getAllTeams()) {
+            for (UUID uuid : team.getPlayers()) {
+                Player player = Bukkit.getPlayer(uuid);
+                if (player != null && player.isOnline()) allPlayers.add(player);
             }
-        }.runTaskTimer(BingoPatataPlugin.getInstance(), 40L, 30L); // Cada 2 segundos (40 ticks)
+        }
+        // Pasos configurables (config.yml → start_sequence); al acabar, quitar efectos y arrancar el timer
+        BingoStartSequence.run(allPlayers, () -> finishStartSequence(allPlayers));
     }
 
     private void showCountdownTitle(String text) {
@@ -924,37 +940,20 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
         }
     }
 
-    private void finishStartSequence() {
-        // Recoger jugadores para el reveal (efectos se quitan al terminar)
-        List<Player> allPlayers = new ArrayList<>();
-        for (Team team : TeamManager.getAllTeams()) {
-            for (UUID uuid : team.getPlayers()) {
-                Player player = Bukkit.getPlayer(uuid);
-                if (player != null && player.isOnline()) {
-                    allPlayers.add(player);
-                }
+    private void finishStartSequence(List<Player> players) {
+        for (Player player : players) {
+            if (!player.isOnline()) continue;
+            for (org.bukkit.potion.PotionEffect effect : player.getActivePotionEffects()) {
+                player.removePotionEffect(effect.getType());
             }
         }
-
-        // Reveal animado → al terminar: quitar efectos y arrancar timer
-        // (el scoreboard ya lo muestra el reveal desde el principio)
-        List<BingoItem> card = BingoCard.getActiveCard();
-        BingoCardReveal.start(allPlayers, card, BingoCardReveal.Speed.NORMAL, () -> {
-            for (Team team : TeamManager.getAllTeams()) {
-                for (UUID uuid : team.getPlayers()) {
-                    Player player = Bukkit.getPlayer(uuid);
-                    if (player != null && player.isOnline()) {
-                        for (org.bukkit.potion.PotionEffect effect : player.getActivePotionEffects()) {
-                            player.removePotionEffect(effect.getType());
-                        }
-                    }
-                }
-            }
-            BingoScoreboard.resetRevealIndex();
-            BingoScoreboard.updateAllTeamScoreboards();
-            BingoTimer.startTimer();
-            BingoScoreboard.startPeriodicUpdate();
-        });
+        BingoScoreboard.resetRevealIndex();
+        // Si la secuencia no tenía reveal, el sidebar aún no se había mostrado
+        for (Player player : players) if (player.isOnline()) BingoScoreboard.showBingoCard(player);
+        BingoScoreboard.updateAllTeamScoreboards();
+        showCountdownTitle("¡YA!");
+        BingoTimer.startTimer();
+        BingoScoreboard.startPeriodicUpdate();
     }
 
     /* ---- SUBFUNCIONES END ---- */
@@ -1044,7 +1043,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
 
         // NIVEL 1: Comandos principales
         if (args.length == 1) {
-            List<String> mainCommands = Arrays.asList("team", "timer", "card", "reset", "start", "stop", "pause", "resume", "points", "load-worlds", "reload");
+            List<String> mainCommands = Arrays.asList("team", "timer", "card", "reset", "start", "stop", "pause", "resume", "points", "load-worlds", "reload", "menu");
             completions.addAll(filterCompletions(mainCommands, args[0]));
         }
 

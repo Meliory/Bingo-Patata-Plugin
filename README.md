@@ -87,6 +87,7 @@ Todos los comandos comienzan por `/bingo`. Requieren permisos de operador.
 
 | Comando | Descripción |
 |---------|-------------|
+| `/bingo menu` | Editor visual: tarjeta (cofre con catálogo y buscador), opciones de partida y secuencia de inicio (diálogos) |
 | `/bingo points` | Muestra la puntuación de todos los equipos |
 | `/bingo load-worlds` | Carga manualmente los mundos de los equipos |
 
@@ -156,7 +157,7 @@ cd Bingo-Patata-Plugin
 
 El `.jar` resultante se genera en `build/libs/`.
 
-Gradle 8.14 no arranca sobre Java 25. Lánzalo con el JDK 21 (`$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'`); el plugin se sigue compilando para Java 25 mediante el toolchain. Si GitHub Desktop no puede commitear por un `.lock` de `.gradle/`, ejecuta `.\gradlew.bat --stop`.
+Usa Gradle 9.9 (wrapper incluido) y Java 25. Si GitHub Desktop no puede commitear por un `.lock` de `.gradle/`, ejecuta `.\gradlew.bat --stop`.
 
 Para lanzar un servidor de prueba directamente:
 
@@ -175,10 +176,9 @@ Para lanzar un servidor de prueba directamente:
 
 Al actualizar de versión, dos herramientas regeneran lo necesario a partir del juego:
 
-**Iconos 3D del resource pack**: renderiza los iconos de inventario con [asset-renderer](https://github.com/minecraft-library/asset-renderer). Necesita el JDK 21, y la primera vez descarga el jar del cliente desde Mojang a `tools/icon-renderer/cache/`.
+**Iconos 3D del resource pack**: renderiza los iconos de inventario con [asset-renderer](https://github.com/minecraft-library/asset-renderer). Necesita tener instalado el JDK 21 (Gradle lo elige solo) y la primera vez descarga el jar del cliente desde Mojang a `tools/icon-renderer/cache/`.
 
 ```powershell
-$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
 .\gradlew.bat -p tools/icon-renderer run "--args=26.3 ../../resourcepack/assets/minecraft/textures/font 32"
 ```
 

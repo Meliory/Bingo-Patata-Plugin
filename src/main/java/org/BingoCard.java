@@ -45,6 +45,11 @@ public class BingoCard {
         saveToFile();
     }
 
+    /** Tras cambiar los ítems permitidos: el pool de la tarjeta aleatoria se actualiza, la tarjeta actual no. */
+    public static void refreshPool() {
+        itemPool = new ArrayList<>(BingoItemsConfig.getEnabledItems());
+    }
+
     public static void reload() {
         BingoItemsConfig.reload(BingoPatataPlugin.getInstance());
         itemPool   = new ArrayList<>(BingoItemsConfig.getEnabledItems());
