@@ -156,6 +156,8 @@ cd Bingo-Patata-Plugin
 
 El `.jar` resultante se genera en `build/libs/`.
 
+Gradle 8.14 no arranca sobre Java 25. Lánzalo con el JDK 21 (`$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'`); el plugin se sigue compilando para Java 25 mediante el toolchain. Si GitHub Desktop no puede commitear por un `.lock` de `.gradle/`, ejecuta `.\gradlew.bat --stop`.
+
 Para lanzar un servidor de prueba directamente:
 
 ```bash

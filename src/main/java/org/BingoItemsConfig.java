@@ -64,12 +64,7 @@ public class BingoItemsConfig {
     private static void generate(BingoPatataPlugin plugin, File file) {
         plugin.getLogger().info("[BingoItemsConfig] Generando items.yml...");
 
-        List<Material> allItems = Arrays.stream(Material.values())
-                .filter(m -> !m.name().startsWith("LEGACY_"))
-                .filter(Material::isItem)
-                .filter(m -> !POTION_MATERIALS.contains(m))
-                .sorted(Comparator.comparing(Material::name))
-                .collect(Collectors.toList());
+        List<Material> allItems = allItemMaterials();
 
         List<String> enabled  = new ArrayList<>();
         List<String> disabled = new ArrayList<>();
@@ -96,9 +91,41 @@ public class BingoItemsConfig {
         loadFromLists(enabled, disabled);
     }
 
+    private static List<Material> allItemMaterials() {
+        return Arrays.stream(Material.values())
+                .filter(m -> !m.name().startsWith("LEGACY_"))
+                .filter(Material::isItem)
+                .filter(m -> !POTION_MATERIALS.contains(m))
+                .sorted(Comparator.comparing(Material::name))
+                .collect(Collectors.toList());
+    }
+
     private static void load(File file) {
         FileConfiguration config = YamlConfiguration.loadConfiguration(file);
-        loadFromLists(config.getStringList("enabled"), config.getStringList("disabled"));
+        List<String> enabled  = new ArrayList<>(config.getStringList("enabled"));
+        List<String> disabled = new ArrayList<>(config.getStringList("disabled"));
+
+        // Ítems que no estaban en el items.yml (p. ej. tras actualizar de versión de Minecraft)
+        Set<String> known = new HashSet<>(enabled);
+        known.addAll(disabled);
+        List<String> added = new ArrayList<>();
+        for (Material m : allItemMaterials()) {
+            if (known.contains(m.name())) continue;
+            (isDefaultDisabled(m) ? disabled : enabled).add(m.name());
+            added.add(m.name());
+        }
+        if (!added.isEmpty()) {
+            config.set("enabled", enabled);
+            config.set("disabled", disabled);
+            try {
+                config.save(file);
+                BingoPatataPlugin.getInstance().getLogger().info("[BingoItemsConfig] Añadidos " + added.size()
+                        + " ítems nuevos a items.yml: " + String.join(", ", added));
+            } catch (IOException e) {
+                BingoPatataPlugin.getInstance().getLogger().severe("[BingoItemsConfig] Error al guardar items.yml: " + e.getMessage());
+            }
+        }
+        loadFromLists(enabled, disabled);
     }
 
     private static void loadFromLists(List<String> enabledKeys, List<String> disabledKeys) {

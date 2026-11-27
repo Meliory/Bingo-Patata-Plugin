@@ -6,6 +6,7 @@
       "color": "#d1b529",
       "bold": true
     },
-    "pack_format": 88
+    "min_format": 97,
+    "max_format": 97
   }
 }
