@@ -77,7 +77,8 @@ Todos los comandos comienzan por `/bingo`. Requieren permisos de operador.
 
 | Comando | Descripción |
 |---------|-------------|
-| `/bingo card show` | Muestra tu carta de bingo |
+| `/carta chat` | (Jugadores) Muestra tu carta por el chat |
+| `/carta mostrar <on\|off>` | (Jugadores) Pone o quita la carta del sidebar |
 | `/bingo card hide` | Oculta la carta |
 | `/bingo card reset` | Reinicia la carta de todos los equipos |
 | `/bingo card give <equipo> <ítem>` | Marca un ítem como conseguido para un equipo |
@@ -87,6 +88,7 @@ Todos los comandos comienzan por `/bingo`. Requieren permisos de operador.
 
 | Comando | Descripción |
 |---------|-------------|
+| `/bingo restoregame` | Retoma la partida que estaba en marcha cuando se cerró el servidor (sin limpiar inventarios ni teletransportar) |
 | `/bingo menu` | Editor visual: tarjeta (cofre con catálogo y buscador), opciones de partida y secuencia de inicio (diálogos) |
 | `/bingo points` | Muestra la puntuación de todos los equipos |
 | `/bingo load-worlds` | Carga manualmente los mundos de los equipos |

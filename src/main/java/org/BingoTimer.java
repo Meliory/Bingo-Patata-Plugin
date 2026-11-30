@@ -48,6 +48,22 @@ public class BingoTimer {
         setupTimer();
     }
 
+    /** Retomar una partida guardada (BingoGameSave) en el punto exacto en que se quedó. */
+    public static void restore(int total, int left, int elapsed, boolean paused){
+        if(isRunning){
+            return;
+        }
+        TOTAL_time = total;
+        timeLeftInSeconds = left;
+        timeElapsedSeconds = elapsed;
+        isPaused = paused;
+        setupTimer();
+    }
+
+    public static int getTotalTime(){
+        return TOTAL_time;
+    }
+
     public static void resumeTimer(){
         if(isRunning){
             return;
@@ -221,6 +237,7 @@ public class BingoTimer {
 
     private static void endGame(){
         isRunning = false;
+        BingoGameSave.clear();
         BingoCommands.endGame();
     }
 

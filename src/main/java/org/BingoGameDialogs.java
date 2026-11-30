@@ -49,14 +49,22 @@ public final class BingoGameDialogs {
                                 .append(Component.text(TeamManager.getAllTeams().size(), NamedTextColor.WHITE))),
                         text(Component.text("Inicio: ", NamedTextColor.GRAY).append(Component.text(seq.toString(), NamedTextColor.WHITE)))))
                 .build();
-        show(player, base, List.of(
+        List<ActionButton> buttons = new ArrayList<>();
+        if (BingoGameSave.exists() && !BingoTimer.isRunning() && !BingoStartSequence.isRunning()) {
+            buttons.add(button(ok("Retomar partida"), "La que estaba en marcha cuando se cerró el servidor", () -> {
+                String error = BingoGameSave.restore();
+                if (error != null) player.sendMessage(Component.text("✖ " + error, NamedTextColor.RED));
+                else org.bukkit.Bukkit.broadcast(Component.text("▶ Partida retomada", NamedTextColor.GREEN));
+            }));
+        }
+        buttons.addAll(List.of(
                 button(nav("Tarjeta"), "Ver y cambiar los 25 ítems", () -> new BingoCardMenu().open(player)),
                 button(nav("Equipos"), "Crear, editar y repartir equipos", () -> BingoTeamDialogs.openList(player)),
                 button(nav("Visibilidad"), "Mostrar u ocultar la tarjeta", () -> openVisibility(player)),
                 button(nav("Ítems prohibidos"), "Qué ítems pueden salir en la tarjeta", () -> new BingoItemsMenu().open(player)),
                 button(nav("Opciones de partida"), "Timer, modo, mundo, mensajes...", () -> openGame(player)),
-                button(nav("Secuencia de inicio"), "Orden de reveal y cuentas atrás", () -> openSequence(player))),
-                close());
+                button(nav("Secuencia de inicio"), "Orden de reveal y cuentas atrás", () -> openSequence(player))));
+        show(player, base, buttons, close());
     }
 
     // ── Opciones de partida ──────────────────────────────────────────────────

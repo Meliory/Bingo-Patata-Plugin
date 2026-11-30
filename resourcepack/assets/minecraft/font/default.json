@@ -2,6 +2,13 @@
   "providers": [
     {
       "type": "bitmap",
+      "file": "minecraft:font/abandoned_camp_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE000"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/acacia_boat.png",
       "ascent": 16,
       "height": 16,
@@ -681,6 +688,27 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/black_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE26B"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/black_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE26C"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/black_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE01C"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/black_dye.png",
       "ascent": 16,
       "height": 16,
@@ -734,6 +762,20 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE273"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/black_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE274"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/black_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE275"]
     },
     {
       "type": "bitmap",
@@ -804,6 +846,27 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE281"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/blue_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE282"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/blue_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE283"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/blue_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE024"]
     },
     {
       "type": "bitmap",
@@ -881,6 +944,20 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE28C"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/blue_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE28D"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/blue_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE28E"]
     },
     {
       "type": "bitmap",
@@ -1066,6 +1143,27 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/brown_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE2A1"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/brown_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE2A2"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/brown_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE036"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/brown_dye.png",
       "ascent": 16,
       "height": 16,
@@ -1143,6 +1241,20 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/brown_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE2AC"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/brown_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE2AD"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/brush.png",
       "ascent": 16,
       "height": 16,
@@ -1182,6 +1294,34 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE03C"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/buried_ancient_city_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE03D"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/buried_mineshaft_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE03E"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/buried_treasure_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE03F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/buried_trial_chambers_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE040"]
     },
     {
       "type": "bitmap",
@@ -2347,6 +2487,27 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/cyan_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE33E"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/cyan_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE33F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/cyan_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE07A"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/cyan_dye.png",
       "ascent": 16,
       "height": 16,
@@ -2400,6 +2561,20 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE346"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/cyan_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE347"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/cyan_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE348"]
     },
     {
       "type": "bitmap",
@@ -2806,6 +2981,20 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE386"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/desert_pyramid_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE081"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/desert_village_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE082"]
     },
     {
       "type": "bitmap",
@@ -3747,6 +3936,27 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/gray_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3D9"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/gray_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3DA"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/gray_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE0D7"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/gray_dye.png",
       "ascent": 16,
       "height": 16,
@@ -3803,6 +4013,20 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/gray_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3E2"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/gray_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3E3"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/green_banner.png",
       "ascent": 16,
       "height": 16,
@@ -3849,6 +4073,27 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE3EA"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/green_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3EB"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/green_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3EC"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/green_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE0DB"]
     },
     {
       "type": "bitmap",
@@ -3905,6 +4150,20 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE3F3"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/green_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3F4"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/green_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE3F5"]
     },
     {
       "type": "bitmap",
@@ -4279,6 +4538,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/jungle_pyramid_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE101"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/jungle_sapling.png",
       "ascent": 16,
       "height": 16,
@@ -4510,6 +4776,27 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/light_blue_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE43A"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/light_blue_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE43B"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/light_blue_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE10D"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/light_blue_dye.png",
       "ascent": 16,
       "height": 16,
@@ -4566,6 +4853,20 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/light_blue_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE443"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/light_blue_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE444"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/light_gray_banner.png",
       "ascent": 16,
       "height": 16,
@@ -4612,6 +4913,27 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE44B"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/light_gray_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE44C"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/light_gray_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE44D"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/light_gray_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE111"]
     },
     {
       "type": "bitmap",
@@ -4668,6 +4990,20 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE454"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/light_gray_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE455"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/light_gray_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE456"]
     },
     {
       "type": "bitmap",
@@ -4748,6 +5084,27 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/lime_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE463"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lime_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE464"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lime_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE115"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/lime_dye.png",
       "ascent": 16,
       "height": 16,
@@ -4801,6 +5158,20 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE46B"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lime_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE46C"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/lime_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE46D"]
     },
     {
       "type": "bitmap",
@@ -4874,6 +5245,27 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/magenta_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE477"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/magenta_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE478"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/magenta_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE11C"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/magenta_dye.png",
       "ascent": 16,
       "height": 16,
@@ -4927,6 +5319,20 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE47F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/magenta_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE480"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/magenta_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE481"]
     },
     {
       "type": "bitmap",
@@ -5249,160 +5655,6 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE12D"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_11.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE12F"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_13.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE130"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_5.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE12E"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_blocks.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE131"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_bounce.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE132"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_cat.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE133"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_chirp.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE134"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_creator.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE135"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_creator_music_box.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE136"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_far.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE137"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_lava_chicken.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE138"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_mall.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE139"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_mellohi.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE13A"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_otherside.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE13B"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_pigstep.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE13C"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_precipice.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE13D"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_relic.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE13E"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_stal.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE13F"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_strad.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE140"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_tears.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE141"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_wait.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE142"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/music_disc_ward.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE143"]
     },
     {
       "type": "bitmap",
@@ -5784,6 +6036,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/ocean_monument_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE15B"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/ochre_froglight.png",
       "ascent": 16,
       "height": 16,
@@ -5854,6 +6113,27 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/orange_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE4D7"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/orange_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE4D8"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/orange_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE160"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/orange_dye.png",
       "ascent": 16,
       "height": 16,
@@ -5872,6 +6152,13 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE162"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/orange_poplar_leaves.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE4DA"]
     },
     {
       "type": "bitmap",
@@ -5914,6 +6201,20 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE4E1"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/orange_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE4E2"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/orange_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE4E3"]
     },
     {
       "type": "bitmap",
@@ -6281,6 +6582,27 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/pink_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE517"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/pink_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE518"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/pink_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE172"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/pink_dye.png",
       "ascent": 16,
       "height": 16,
@@ -6351,6 +6673,20 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/pink_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE522"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/pink_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE523"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/piston.png",
       "ascent": 16,
       "height": 16,
@@ -6369,6 +6705,13 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE175"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/plains_village_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE176"]
     },
     {
       "type": "bitmap",
@@ -6645,6 +6988,125 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/poplar_boat.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE17A"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_button.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE550"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_chest_boat.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE17B"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_door.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE551"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_fence.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE552"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_fence_gate.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE553"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_hanging_sign.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE554"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_log.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE555"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_planks.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE556"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_pressure_plate.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE557"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_sapling.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE558"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_shelf.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE559"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_sign.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE55A"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE55B"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE55C"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_trapdoor.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE55D"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/poplar_wood.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE560"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/popped_chorus_fruit.png",
       "ascent": 16,
       "height": 16,
@@ -6841,6 +7303,27 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/purple_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE59E"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/purple_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE59F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/purple_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE18A"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/purple_dye.png",
       "ascent": 16,
       "height": 16,
@@ -6894,6 +7377,20 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE5A6"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/purple_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5A7"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/purple_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5A8"]
     },
     {
       "type": "bitmap",
@@ -7142,6 +7639,27 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/red_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5BD"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/red_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5BE"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/red_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE19A"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/red_dye.png",
       "ascent": 16,
       "height": 16,
@@ -7205,6 +7723,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/red_poplar_leaves.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5C6"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/red_sand.png",
       "ascent": 16,
       "height": 16,
@@ -7237,6 +7762,13 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE5CB"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/red_shrub.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5CC"]
     },
     {
       "type": "bitmap",
@@ -7279,6 +7811,20 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE5D3"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/red_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5D4"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/red_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5D5"]
     },
     {
       "type": "bitmap",
@@ -7429,6 +7975,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/savanna_village_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE1A5"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/scaffolding.png",
       "ascent": 16,
       "height": 16,
@@ -7510,6 +8063,13 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE1AA"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/shelf_mushroom.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE5F6"]
     },
     {
       "type": "bitmap",
@@ -7720,6 +8280,13 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE1BC"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/snowy_village_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE1BD"]
     },
     {
       "type": "bitmap",
@@ -8059,6 +8626,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/straw_bed.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE638"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/string.png",
       "ascent": 16,
       "height": 16,
@@ -8199,6 +8773,20 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/stripped_poplar_log.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE64C"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/stripped_poplar_wood.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE64D"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/stripped_spruce_log.png",
       "ascent": 16,
       "height": 16,
@@ -8325,6 +8913,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/swamp_hut_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE1D5"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/sweet_berries.png",
       "ascent": 16,
       "height": 16,
@@ -8336,6 +8931,13 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE1D7"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/taiga_village_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE1D9"]
     },
     {
       "type": "bitmap",
@@ -8581,6 +9183,13 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE1ED"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/warm_ocean_ruins_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE1EF"]
     },
     {
       "type": "bitmap",
@@ -9333,6 +9942,27 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/white_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE6F2"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/white_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE6F3"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/white_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE1F5"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/white_dye.png",
       "ascent": 16,
       "height": 16,
@@ -9393,6 +10023,20 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE6FB"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/white_wool_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE6FC"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/white_wool_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE6FD"]
     },
     {
       "type": "bitmap",
@@ -9480,6 +10124,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/woodland_mansion_map.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE205"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/writable_book.png",
       "ascent": 16,
       "height": 16,
@@ -9543,6 +10194,27 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:font/yellow_concrete_slab.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE709"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/yellow_concrete_stairs.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE70A"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/yellow_cushion.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE209"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:font/yellow_dye.png",
       "ascent": 16,
       "height": 16,
@@ -9561,6 +10233,13 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE20B"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/yellow_poplar_leaves.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE70C"]
     },
     {
       "type": "bitmap",
@@ -9599,846 +10278,6 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:font/zombie_head.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE715"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/abandoned_camp_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE000"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/black_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE26B"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/black_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE26C"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/black_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE01C"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/black_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE274"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/black_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE275"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/blue_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE282"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/blue_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE283"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/blue_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE024"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/blue_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE28D"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/blue_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE28E"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/brown_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE2A1"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/brown_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE2A2"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/brown_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE036"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/brown_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE2AC"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/brown_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE2AD"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/buried_ancient_city_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE03D"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/buried_mineshaft_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE03E"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/buried_treasure_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE03F"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/buried_trial_chambers_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE040"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/cyan_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE33E"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/cyan_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE33F"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/cyan_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE07A"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/cyan_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE347"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/cyan_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE348"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/desert_pyramid_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE081"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/desert_village_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE082"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/gray_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3D9"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/gray_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3DA"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/gray_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE0D7"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/gray_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3E2"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/gray_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3E3"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/green_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3EB"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/green_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3EC"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/green_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE0DB"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/green_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3F4"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/green_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE3F5"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/jungle_pyramid_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE101"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/light_blue_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE43A"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/light_blue_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE43B"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/light_blue_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE10D"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/light_blue_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE443"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/light_blue_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE444"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/light_gray_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE44C"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/light_gray_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE44D"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/light_gray_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE111"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/light_gray_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE455"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/light_gray_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE456"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/lime_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE463"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/lime_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE464"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/lime_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE115"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/lime_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE46C"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/lime_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE46D"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/magenta_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE477"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/magenta_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE478"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/magenta_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE11C"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/magenta_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE480"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/magenta_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE481"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/ocean_monument_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE15B"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/orange_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE4D7"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/orange_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE4D8"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/orange_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE160"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/orange_poplar_leaves.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE4DA"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/orange_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE4E2"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/orange_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE4E3"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/pink_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE517"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/pink_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE518"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/pink_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE172"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/pink_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE522"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/pink_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE523"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/plains_village_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE176"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_boat.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE17A"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_button.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE550"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_chest_boat.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE17B"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_door.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE551"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_fence.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE552"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_fence_gate.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE553"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_hanging_sign.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE554"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_log.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE555"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_planks.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE556"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_pressure_plate.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE557"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_sapling.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE558"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_shelf.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE559"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_sign.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE55A"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE55B"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE55C"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_trapdoor.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE55D"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/poplar_wood.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE560"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/purple_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE59E"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/purple_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE59F"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/purple_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE18A"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/purple_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5A7"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/purple_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5A8"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/red_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5BD"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/red_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5BE"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/red_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE19A"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/red_poplar_leaves.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5C6"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/red_shrub.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5CC"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/red_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5D4"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/red_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5D5"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/savanna_village_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE1A5"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/shelf_mushroom.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE5F6"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/snowy_village_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE1BD"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/straw_bed.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE638"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/stripped_poplar_log.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE64C"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/stripped_poplar_wood.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE64D"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/swamp_hut_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE1D5"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/taiga_village_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE1D9"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/warm_ocean_ruins_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE1EF"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/white_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE6F2"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/white_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE6F3"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/white_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE1F5"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/white_wool_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE6FC"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/white_wool_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE6FD"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/woodland_mansion_map.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE205"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/yellow_concrete_slab.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE709"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/yellow_concrete_stairs.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE70A"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/yellow_cushion.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE209"]
-    },
-    {
-      "type": "bitmap",
-      "file": "minecraft:font/yellow_poplar_leaves.png",
-      "ascent": 16,
-      "height": 16,
-      "chars": ["\uE70C"]
-    },
-    {
-      "type": "bitmap",
       "file": "minecraft:font/yellow_wool_slab.png",
       "ascent": 16,
       "height": 16,
@@ -10450,6 +10289,13 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE714"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/zombie_head.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE715"]
     },
     {
       "type": "bitmap",
@@ -11073,6 +10919,160 @@
       "ascent": 16,
       "height": 16,
       "chars": ["\uE12C"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_11.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE12F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_13.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE130"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_5.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE12E"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_blocks.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE131"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_bounce.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE132"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_cat.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE133"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_chirp.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE134"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_creator.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE135"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_creator_music_box.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE136"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_far.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE137"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_lava_chicken.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE138"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_mall.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE139"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_mellohi.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE13A"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_otherside.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE13B"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_pigstep.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE13C"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_precipice.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE13D"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_relic.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE13E"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_stal.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE13F"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_strad.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE140"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_tears.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE141"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_wait.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE142"]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:font/music_disc_ward.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": ["\uE143"]
     },
     {
       "type": "bitmap",

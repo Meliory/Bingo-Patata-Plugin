@@ -22,6 +22,10 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, String[] args) {
+        if (!sender.isOp()) {
+            sender.sendMessage(Component.text("Para ver la tarjeta usa /carta chat o /carta mostrar <on|off>", NamedTextColor.YELLOW));
+            return true;
+        }
         if (args.length == 0) {
             sender.sendMessage("Usa: /bingo <team|timer|card|start|stop|pause|resume|points|load-worlds|reload>");
             return true;
@@ -73,6 +77,17 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
                 return true;
             }
             BingoGameDialogs.openMain(player);
+            return true;
+        }
+
+        if(args[0].equalsIgnoreCase("restoregame")) {
+            if (!sender.isOp()) {
+                sender.sendMessage(Component.text("No tienes permiso para usar este comando", NamedTextColor.RED));
+                return true;
+            }
+            String error = BingoGameSave.restore();
+            if (error != null) sender.sendMessage(Component.text("✖ " + error, NamedTextColor.RED));
+            else Bukkit.broadcast(Component.text("▶ Partida retomada", NamedTextColor.GREEN).decorate(TextDecoration.BOLD));
             return true;
         }
 
@@ -196,7 +211,6 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
         }
 
         return switch (args[1].toLowerCase()){
-            case "show" -> showCardPlayer(sender, args);
             case "show_everyone" -> showCardPlayers(sender, args);
             case "restart" -> restartCardTeam(sender, args);
             case "give_item" -> giveItemTeam(sender, args);
@@ -220,8 +234,10 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        // Resetear logs de items (borrar y crear nuevo)
+        // Resetear logs de items (borrar y crear nuevo) y los ítems de la partida anterior
         BingoLogger.resetLog();
+        BingoData.resetAll();
+        BingoGameSave.clear();
 
         if(!BingoWorldManager.areActiveWorldsLoaded()) {
             sender.sendMessage("Cargando mundos necesarios...");
@@ -266,7 +282,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
         }
 
         BingoTimer.stopTimer();
-        BingoScoreboard.stopPeriodicUpdate();
+        BingoGameSave.clear();
         BingoScoreboard.setRevealIndex(0);
 
         for (Player p : Bukkit.getOnlinePlayers()) {
@@ -560,29 +576,6 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
     }
 
     /* ---- SUBCOMANDOS CARTA ---- */
-
-    private boolean showCardPlayer(CommandSender sender, String[] args){
-        if(!(sender instanceof Player player)) {
-            sender.sendMessage("Solo los jugadores pueden usar este comando");
-            return true;
-        }
-
-        if(args.length < 3) {
-            sender.sendMessage("Usa: /bingo card show <on|off>");
-            return true;
-        }
-
-        String option = args[2];
-
-        if(option.equalsIgnoreCase("on")){
-            BingoScoreboard.showBingoCard(player);
-        } else if(option.equalsIgnoreCase("off")){
-            BingoScoreboard.hideBingoCard(player);
-        } else {
-            sender.sendMessage("Opción no valida");
-        }
-        return true;
-    }
 
     private boolean showCardPlayers(CommandSender sender, String[] args){
         if(!(sender instanceof Player player)) {
@@ -953,13 +946,11 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
         BingoScoreboard.updateAllTeamScoreboards();
         showCountdownTitle("¡YA!");
         BingoTimer.startTimer();
-        BingoScoreboard.startPeriodicUpdate();
     }
 
     /* ---- SUBFUNCIONES END ---- */
 
     public static void endGame(){
-        BingoScoreboard.stopPeriodicUpdate();
         BingoScoreboard.setRevealIndex(0);
 
         applyStartEffects();
@@ -1023,27 +1014,13 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         List<String> completions = new ArrayList<>();
 
-        // Solo jugadores OP pueden usar la mayoría de comandos (excepto card show)
+        // Solo para OP: los jugadores usan /carta
         boolean isOp = sender.isOp();
-        //boolean isPlayerCardShow = (args.length >= 2 && args[0].equalsIgnoreCase("card") && args[1].equalsIgnoreCase("show"));
-
-        if (!isOp/* && !isPlayerCardShow*/) {
-            if(args.length == 1) {
-                List<String> mainCommands = Arrays.asList("card");
-                completions.addAll(filterCompletions(mainCommands, args[0]));
-            } else if(args[0].toLowerCase().equals("card") && args.length == 2) {
-                List<String> mainCommands = Arrays.asList("show");
-                completions.addAll(filterCompletions(mainCommands, args[1]));
-            } else if(args[1].toLowerCase().equals("show") && args.length == 3){
-                List<String> mainCommands = Arrays.asList("on", "off");
-                completions.addAll(filterCompletions(mainCommands, args[2]));
-            }
-            return completions; // Solo devolver vacío si no es OP y no es card show
-        }
+        if (!isOp) return completions;
 
         // NIVEL 1: Comandos principales
         if (args.length == 1) {
-            List<String> mainCommands = Arrays.asList("team", "timer", "card", "reset", "start", "stop", "pause", "resume", "points", "load-worlds", "reload", "menu");
+            List<String> mainCommands = Arrays.asList("team", "timer", "card", "reset", "start", "stop", "pause", "resume", "points", "load-worlds", "reload", "menu", "restoregame");
             completions.addAll(filterCompletions(mainCommands, args[0]));
         }
 
@@ -1066,10 +1043,7 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
                     break;
 
                 case "card":
-                    List<String> cardCommands = Arrays.asList("show", "show_everyone", "restart", "give_item", "remove_item", "random", "reset", "edit", "chat", "sprites", "skip_reveal");
-                    if (!isOp) {
-                        cardCommands = Arrays.asList("show", "chat");
-                    }
+                    List<String> cardCommands = Arrays.asList("show_everyone", "restart", "give_item", "remove_item", "random", "reset", "edit", "chat", "sprites", "skip_reveal");
                     completions.addAll(filterCompletions(cardCommands, args[1]));
                     break;
             }
@@ -1119,12 +1093,6 @@ public class BingoCommands implements CommandExecutor, TabCompleter {
 
                 case "card":
                     switch (args[1].toLowerCase()) {
-                        case "show":
-                            // on/off - todos los jugadores pueden usar esto
-                            List<String> showOptions = Arrays.asList("on", "off");
-                            completions.addAll(filterCompletions(showOptions, args[2]));
-                            break;
-
                         case "show_everyone":
                             if (isOp) {
                                 List<String> showEveryoneOptions = Arrays.asList("on", "off");

@@ -10,7 +10,6 @@ import org.bukkit.scoreboard.*;
 import org.bukkit.scoreboard.Criteria;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
-import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.*;
 
@@ -22,7 +21,6 @@ public class BingoScoreboard {
     private static final Map<Team, Scoreboard> teamScoreboards = new HashMap<>();
 
     // Task para actualización periódica
-    private static BukkitRunnable periodicUpdateTask;
 
     // Durante el reveal: cuántos items son visibles (MAX_VALUE = todos, 0 = ninguno)
     private static int revealIndex = 0;
@@ -120,6 +118,7 @@ public class BingoScoreboard {
 
         // Guardar el scoreboard del equipo
         teamScoreboards.put(team, scoreboard);
+        BingoDisplayManager.applyTeams(scoreboard); // nombres con color y prefijo sobre la cabeza
 
         // Actualizar contenido inicial
         updateTeamScoreboardContent(team);
@@ -157,7 +156,8 @@ public class BingoScoreboard {
 
         for (UUID uuid : team.getPlayers()) {
             Player player = Bukkit.getPlayer(uuid);
-            if (player != null && player.isOnline()) {
+            // Solo si este es su equipo actual: si no, dos equipos se lo disputan en bucle
+            if (player != null && player.isOnline() && TeamManager.getPlayerTeam(uuid) == team) {
                 // Si el jugador no tiene el scoreboard correcto, reasignarlo
                 if (!player.getScoreboard().equals(teamScoreboard)) {
                     player.setScoreboard(teamScoreboard);
@@ -318,8 +318,23 @@ public class BingoScoreboard {
         }
     }
 
+    /** Equipos con scoreboard que siguen existiendo; olvida los borrados. Copia: los bucles modifican el mapa. */
+    private static List<Team> liveTeams() {
+        teamScoreboards.keySet().removeIf(t -> !TeamManager.getAllTeams().contains(t));
+        return new ArrayList<>(teamScoreboards.keySet());
+    }
+
+    public static Collection<Scoreboard> allScoreboards() {
+        return new ArrayList<>(teamScoreboards.values());
+    }
+
+    /** Al borrar un equipo: deja de existir su scoreboard. */
+    public static void forgetTeam(Team team) {
+        teamScoreboards.remove(team);
+    }
+
     public static void updateAllTeamScoreboards() {
-        for (Team team : teamScoreboards.keySet()) {
+        for (Team team : liveTeams()) {
             updateTeamScoreboard(team);
         }
     }
@@ -329,7 +344,7 @@ public class BingoScoreboard {
      * Se usa cuando se hace reload de la configuración
      */
     public static void reloadAllScoreboards() {
-        for (Team team : teamScoreboards.keySet()) {
+        for (Team team : liveTeams()) {
             Scoreboard scoreboard = teamScoreboards.get(team);
             if (scoreboard == null) continue;
 
@@ -377,6 +392,7 @@ public class BingoScoreboard {
 
         // Guardar el nuevo scoreboard
         teamScoreboards.put(team, scoreboard);
+        BingoDisplayManager.applyTeams(scoreboard);
 
         // Reasignar a todos los jugadores del equipo
         for (UUID uuid : team.getPlayers()) {
@@ -390,54 +406,13 @@ public class BingoScoreboard {
         updateTeamScoreboardContent(team);
     }
 
-    /**
-     * Inicia la actualización periódica de todos los scoreboards
-     * Se ejecuta cada 60 segundos para prevenir desincronización
-     */
-    public static void startPeriodicUpdate() {
-        stopPeriodicUpdate(); // Por si ya estaba corriendo
-
-        periodicUpdateTask = new BukkitRunnable() {
-            @Override
-            public void run() {
-                try {
-                    for (Team team : teamScoreboards.keySet()) {
-                        // Forzar actualización completa
-                        rebuildTeamScoreboard(team);
-                    }
-                    Bukkit.getLogger().info("[BingoScoreboard] Actualización periódica completada para " +
-                        teamScoreboards.size() + " equipos");
-                } catch (Exception e) {
-                    Bukkit.getLogger().severe("[BingoScoreboard] Error en actualización periódica");
-                    e.printStackTrace();
-                }
-            }
-        };
-
-        // Ejecutar cada 60 segundos (1200 ticks)
-        periodicUpdateTask.runTaskTimer(BingoPatataPlugin.getInstance(), 1200L, 1200L);
-        Bukkit.getLogger().info("[BingoScoreboard] Actualización periódica de scoreboards iniciada (cada 60 segundos)");
-    }
-
-    /**
-     * Detiene la actualización periódica
-     */
-    public static void stopPeriodicUpdate() {
-        if (periodicUpdateTask != null) {
-            periodicUpdateTask.cancel();
-            periodicUpdateTask = null;
-            Bukkit.getLogger().info("[BingoScoreboard] Actualización periódica de scoreboards detenida");
-        }
-    }
-
     public static void refreshCardDisplay() {
-        for (Team team : new ArrayList<>(teamScoreboards.keySet())) {
+        for (Team team : liveTeams()) {
             rebuildTeamScoreboard(team);
         }
     }
 
     public static void clearAllScoreboards() {
-        stopPeriodicUpdate(); // Detener actualización periódica
         teamScoreboards.clear();
 
         // Devolver a todos los jugadores al scoreboard principal

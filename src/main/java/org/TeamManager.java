@@ -116,6 +116,8 @@ public class TeamManager {
         Team team = getTeamByName(teamName);
         if(team != null){
             teams.remove(team);
+            BingoScoreboard.forgetTeam(team);
+            BingoDisplayManager.updateAllPlayersDisplay();
             saveTeams();
             return true;
         }
@@ -123,6 +125,7 @@ public class TeamManager {
     }
 
     public static boolean deleteAllTeams(){
+        for (Team team : teams) BingoScoreboard.forgetTeam(team);
         teams.clear();
         nextId = 0; // sin equipos se vuelve a empezar: los nuevos reutilizan los mundos team0, team1...
         BingoDisplayManager.updateAllPlayersDisplay();
@@ -145,6 +148,7 @@ public class TeamManager {
         Team team = getTeamByName(oldTeamName);
         if(team != null){
             team.changeTeamName(newTeamName);
+            BingoData.renameTeam(oldTeamName, newTeamName);
 
             for(UUID uuid : team.getPlayers()) {
                 Player player = Bukkit.getPlayer(uuid);

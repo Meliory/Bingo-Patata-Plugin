@@ -9,3 +9,6 @@ commands:
   bingoPatata:
     description: Comandos del plugin de BingoPatata
     usage: /bingoPatata <subcomando>
+  carta:
+    description: Ver la tarjeta de bingo
+    usage: /carta <chat|mostrar on|mostrar off>

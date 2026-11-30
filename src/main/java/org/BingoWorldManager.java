@@ -195,8 +195,7 @@ public class BingoWorldManager {
         cleanupTask = new BukkitRunnable() {
             @Override
             public void run() {
-                cleanupUnusedWorlds();
-                performOptimizedSave();
+                cleanupUnusedWorlds(); // el guardado lo hace el autoguardado de Paper
             }
         };
 
@@ -219,28 +218,6 @@ public class BingoWorldManager {
                 if (getPlayersInTeamWorlds(teamId) == 0) {
                     unloadTeamWorlds(teamId);
                     Bukkit.getLogger().info("[BingoWorldManager] Mundos del equipo " + teamId + " descargados por inactividad");
-                }
-            }
-        }
-    }
-
-    private static void performOptimizedSave() {
-        if (BingoConfig.isShareWorld()) {
-            return; // No guardar mundos de equipos en modo compartido
-        }
-
-        // Guardar solo mundos con jugadores activos
-        for (Map.Entry<Integer, World> entry : loadedOverworlds.entrySet()) {
-            int teamId = entry.getKey();
-            if (getPlayersInTeamWorlds(teamId) > 0) {
-                entry.getValue().save();
-                World nether = loadedNethers.get(teamId);
-                if (nether != null) {
-                    nether.save();
-                }
-                World end = loadedEnds.get(teamId);
-                if (end != null) {
-                    end.save();
                 }
             }
         }

@@ -93,6 +93,17 @@ public class BingoData {
         return true;
     }
 
+    /** Nueva partida: ningún equipo arrastra ítems de la anterior (se guardan por nombre de equipo). */
+    public static void resetAll() {
+        teamsItems.clear();
+    }
+
+    /** Los ítems van por nombre: al renombrar un equipo se mueven con él. */
+    public static void renameTeam(String oldName, String newName) {
+        Set<BingoItem> items = teamsItems.remove(oldName);
+        if (items != null) teamsItems.put(newName, items);
+    }
+
     public static void resetTeamItems(Team team) {
         if (team == null) return;
         Set<BingoItem> items = teamsItems.get(team.getName());

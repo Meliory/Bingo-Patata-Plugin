@@ -34,6 +34,24 @@ public class BingoProcess {
         }
     }
 
+    /**
+     * Cuenta cualquier ítem de la tarjeta que esté en un inventario, llegue como llegue: cubos de mobs
+     * (ajolote, peces), leche, botellas... que aparecen en la mano sin evento de recoger ni craftear.
+     */
+    public static void scanInventories() {
+        if (!BingoTimer.isRunning() || BingoTimer.isPaused()) return;
+        List<BingoItem> card = BingoCard.getActiveCard();
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            Team team = TeamManager.getplayerTeam(player);
+            if (team == null) continue;
+            for (ItemStack stack : player.getInventory().getContents()) {
+                if (stack == null || stack.getType().isAir()) continue;
+                BingoItem item = BingoItem.fromItemStack(stack);
+                if (card.contains(item) && !BingoData.hasTeamItem(team, item)) processItemPlayer(player, item);
+            }
+        }
+    }
+
     public static void processItemTeam(Team team, BingoItem item) {
         if (BingoData.hasTeamItem(team, item)) return;
         processItemForTeam(team, null, item);
@@ -132,6 +150,7 @@ public class BingoProcess {
             if (BingoConfig.isSpeedrunMode() && "line".equalsIgnoreCase(BingoConfig.getSpeedrunGoal())) {
                 Bukkit.getScheduler().runTaskLater(BingoPatataPlugin.getInstance(), () -> {
                     BingoTimer.stopTimer();
+                    BingoGameSave.clear();
                     Bukkit.broadcast(Component.text("¡SPEEDRUN COMPLETADO!", NamedTextColor.GOLD).decorate(TextDecoration.BOLD));
                     Bukkit.broadcast(Component.text("Equipo ", NamedTextColor.YELLOW).append(team.getColoredName()).append(Component.text(" completó una línea!", NamedTextColor.YELLOW)));
                     Bukkit.broadcast(Component.text("Tiempo final: ", NamedTextColor.GRAY).append(Component.text(BingoTimer.getActualTimeFormatted(), NamedTextColor.WHITE)));
@@ -161,6 +180,7 @@ public class BingoProcess {
             if (shouldEnd) {
                 Bukkit.getScheduler().runTaskLater(BingoPatataPlugin.getInstance(), () -> {
                     BingoTimer.stopTimer();
+                    BingoGameSave.clear();
                     if (BingoConfig.isSpeedrunMode()) {
                         Bukkit.broadcast(Component.text("¡SPEEDRUN COMPLETADO!", NamedTextColor.GOLD).decorate(TextDecoration.BOLD));
                         Bukkit.broadcast(Component.text("Equipo ", NamedTextColor.YELLOW).append(team.getColoredName()).append(Component.text(" completó el bingo completo!", NamedTextColor.YELLOW)));
@@ -179,11 +199,17 @@ public class BingoProcess {
     private static void removeItemFromInventory(Player player, BingoItem bingoItem) {
         try {
             if (player == null || bingoItem == null) return;
+            // Cogido con el ratón (resultado de crafteo, cofre...): un tick después sigue en el cursor
+            ItemStack cursor = player.getItemOnCursor();
+            if (!cursor.getType().isAir() && bingoItem.matches(cursor)) {
+                cursor.setAmount(cursor.getAmount() - 1);
+                player.setItemOnCursor(cursor.getAmount() > 0 ? cursor : null);
+                return;
+            }
             PlayerInventory inventory = player.getInventory();
             for (ItemStack stack : inventory.getContents()) {
                 if (stack != null && bingoItem.matches(stack)) {
-                    if (stack.getAmount() > 1) stack.setAmount(stack.getAmount() - 1);
-                    else inventory.remove(stack);
+                    stack.setAmount(stack.getAmount() - 1); // a 0 desaparece; remove(stack) quitaría todas las pilas iguales
                     break;
                 }
             }
